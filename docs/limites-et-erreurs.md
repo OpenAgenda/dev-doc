@@ -37,9 +37,9 @@ Les lectures sont comptées **par compte**, toutes clés et tous jetons d'accès
 | Limite | Valeur |
 |---|---|
 | Appels | 1000 appels par minute |
-| Volume lu | 1 Go par jour |
+| Volume lu | 500 Mo par jour |
 
-Le volume lu est la taille cumulée des réponses à vos lectures et recherches d'événements. Une réponse de 300 événements complets pèse bien plus qu'une réponse de 10 identifiants : c'est ce poids qui est compté, pas le nombre d'événements. À titre indicatif, un événement complet pèse environ 6 Ko, soit de l'ordre de 160 000 événements complets par jour.
+Le volume lu est la taille cumulée des réponses à vos lectures et recherches d'événements. Une réponse de 300 événements complets pèse bien plus qu'une réponse de 10 identifiants : c'est ce poids qui est compté, pas le nombre d'événements. À titre indicatif, un événement complet pèse environ 6 Ko, soit de l'ordre de 80 000 événements complets par jour.
 
 Un compte qui dépasse l'une de ces limites peut voir ses requêtes refusées avec le code `429`. Quelques pratiques permettent de rester largement en dessous :
 

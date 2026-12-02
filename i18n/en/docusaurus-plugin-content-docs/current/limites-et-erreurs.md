@@ -37,9 +37,9 @@ Reads are counted **per account**, across all of its keys and access tokens, and
 | Limit | Value |
 |---|---|
 | Calls | 1000 calls per minute |
-| Volume read | 1 GB per day |
+| Volume read | 500 MB per day |
 
-The volume read is the cumulative size of the responses to your event listings and searches. A response of 300 full events weighs far more than a response of 10 identifiers: that weight is what is counted, not the number of events. As a guide, a full event weighs about 6 KB, which is in the order of 160,000 full events per day.
+The volume read is the cumulative size of the responses to your event listings and searches. A response of 300 full events weighs far more than a response of 10 identifiers: that weight is what is counted, not the number of events. As a guide, a full event weighs about 6 KB, which is in the order of 80,000 full events per day.
 
 An account that goes beyond one of these limits may have its requests refused with code `429`. A few practices keep you well below it:
 
