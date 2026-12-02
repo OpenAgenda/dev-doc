@@ -37,9 +37,9 @@ Le letture sono conteggiate **per account**, sommando tutte le chiavi e tutti i 
 | Limite | Valore |
 |---|---|
 | Chiamate | 1000 chiamate al minuto |
-| Volume letto | 1 GB al giorno |
+| Volume letto | 500 MB al giorno |
 
-Il volume letto è la dimensione complessiva delle risposte alle letture e alle ricerche di eventi. Una risposta con 300 eventi completi pesa molto più di una risposta con 10 identificativi: viene conteggiato questo peso, non il numero di eventi. A titolo indicativo, un evento completo pesa circa 6 kB, cioè nell'ordine di 160 000 eventi completi al giorno.
+Il volume letto è la dimensione complessiva delle risposte alle letture e alle ricerche di eventi. Una risposta con 300 eventi completi pesa molto più di una risposta con 10 identificativi: viene conteggiato questo peso, non il numero di eventi. A titolo indicativo, un evento completo pesa circa 6 kB, cioè nell'ordine di 80 000 eventi completi al giorno.
 
 Un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`. Alcune pratiche permettono di restare ampiamente al di sotto:
 
