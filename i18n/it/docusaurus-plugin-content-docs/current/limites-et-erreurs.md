@@ -37,16 +37,15 @@ Le letture sono conteggiate **per account**, sommando tutte le chiavi e tutti i 
 | Limite | Valore |
 |---|---|
 | Chiamate | 1000 chiamate al minuto |
-| Eventi letti | 100 000 eventi al giorno |
+| Volume letto | 1 GB al giorno |
 
-Gli eventi letti sono quelli restituiti dalle letture e dalle ricerche di eventi: una risposta che elenca 100 eventi ne conta 100.
+Il volume letto è la dimensione complessiva delle risposte alle letture e alle ricerche di eventi. Una risposta con 300 eventi completi pesa molto più di una risposta con 10 identificativi: viene conteggiato questo peso, non il numero di eventi. A titolo indicativo, un evento completo pesa circa 6 kB, cioè nell'ordine di 160 000 eventi completi al giorno.
 
 Un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`. Alcune pratiche permettono di restare ampiamente al di sotto:
 
 * mettere in cache le risposte dal proprio lato anziché interrogare l'API a ogni visualizzazione di pagina;
-* per una sincronizzazione, recuperare solo gli eventi modificati dall'ultimo passaggio con `updatedAt[gte]`, vedere [la lettura degli eventi](/evenements/lecture).
-
-Richiedere solo i campi utili con `includeFields` non modifica questo conteggio, ma rende le risposte più leggere e più rapide.
+* per una sincronizzazione, recuperare solo gli eventi modificati dall'ultimo passaggio con `updatedAt[gte]`, vedere [la lettura degli eventi](/evenements/lecture);
+* richiedere solo i campi utili con `includeFields`: è il modo più diretto per ridurre il volume letto.
 
 Se l'uso previsto richiede di più, scrivere a [support@openagenda.com](mailto:support@openagenda.com) precisando l'uso previsto e il volume atteso.
 
