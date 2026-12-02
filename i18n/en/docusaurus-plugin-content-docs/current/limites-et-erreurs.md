@@ -1,0 +1,100 @@
+---
+title: Limits and error codes
+description: API write and read limits, request size and the error codes returned
+slug: /limites-et-erreurs
+---
+
+# Limits and error codes
+
+## Write limits
+
+Writes (creations, updates and deletions) are counted **per account**, across all of its keys and access tokens.
+
+| Account | Limit |
+|---|---|
+| Account validated by OpenAgenda | 3000 writes per minute |
+| Account not validated yet | 10 writes per minute and 100 writes per hour |
+
+An account that has just created its first secret key is not validated yet. To have your account validated or a limit raised, write to [support@openagenda.com](mailto:support@openagenda.com) describing your use and the volume you expect.
+
+A write beyond the limit is not processed. The API answers with code `429` and a `Retry-After` header giving the number of seconds to wait before retrying:
+
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 43
+
+{
+  "message": "too many writes: an account OpenAgenda has not validated writes at most 10 times a minute and 100 times an hour; contact support@openagenda.com to raise the limit"
+}
+```
+
+A refused request is not counted: waiting for the given delay is enough to resume.
+
+## Read limits
+
+Reads are counted **per key**: each key can make up to **1000 calls per minute**.
+
+A key that goes beyond this limit may have its requests refused with code `429`. A few practices keep you well below it:
+
+* cache responses on your side rather than calling the API on every page view;
+* request only the fields you need with `includeFields`;
+* for a synchronisation, fetch only the events modified since the last run with `updatedAt[gte]`, see [reading events](/evenements/lecture).
+
+If your use requires more, write to [support@openagenda.com](mailto:support@openagenda.com) describing your use and the volume you expect.
+
+## Request size
+
+* An `application/json` request body is limited to 100 KB. Beyond that, the API answers `400` with the message `request body is too large`.
+* Image constraints are detailed in [the event structure](/evenements/structure#image).
+
+## Access token lifetime
+
+An access token is valid for one hour. See [Authentication](/authentification#using-the-token).
+
+## Error codes
+
+Error responses are in JSON.
+
+| Code | Meaning | Response body |
+|---|---|---|
+| `400` | Invalid data or unreadable request body | `errors`: the list of fields in error (see below), or `message` |
+| `401` | Invalid secret key when requesting a token, or missing authentication | `message` |
+| `403` | Missing, invalid or expired access token, unknown key, or insufficient rights on the agenda | `error` or `message` |
+| `404` | Agenda, event, location or route not found | `error` or `message` |
+| `409` | Operation in conflict with the current state, for example removing the last administrator of an agenda | `message` |
+| `429` | [Write limit](#write-limits) or [read limit](#read-limits) reached | `message`, with the `Retry-After` header |
+| `500` | Server-side error | `message`. If the error persists, write to [support@openagenda.com](mailto:support@openagenda.com) |
+
+### Validation errors
+
+When an event or a location is refused on creation or update, the `400` response details each field in error:
+
+```json
+{
+  "errors": [
+    {
+      "field": "title",
+      "code": "required",
+      "message": "a string is required",
+      "lang": "fr",
+      "step": "validation"
+    }
+  ]
+}
+```
+
+* `field`: the field concerned
+* `code`: the error code, stable, to use in your processing
+* `message`: an explanation in English, meant for the developer
+
+### Expired token
+
+A write made with an expired token receives a `403` code:
+
+```json
+{
+  "error": "access token is expired"
+}
+```
+
+Simply [request a new token](/authentification#obtaining-the-access-token) and replay the request.

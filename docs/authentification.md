@@ -88,6 +88,8 @@ const {
 
 Une fois le token en main, il est à passer en entête de requête sous une clé `access-token` tant que celui-ci n'est pas expiré. Une fois arrivé à expiration, un nouveau token doit être généré.
 
+Un token est valide **une heure**. La valeur `expires_in` de la réponse donne sa durée de validité restante en secondes. Une requête faite avec un token expiré reçoit un code `403`, voir [Limites et codes d'erreur](/limites-et-erreurs#jeton-expiré).
+
 ##### bash
 
 ```bash

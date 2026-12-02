@@ -21,7 +21,8 @@ This route allows updating an event **in the context of an agenda**. This means 
 * A `lang` parameter can be specified in the header (`lang:fr`) to simplify formatting for monolingual events
 * The response contains the details of the updated event under an `event` key
 * The `POST` method should be used for full updates, `PATCH` for partial updates
-* The data defining the event must be placed under a `data` key in the request body.
+* With `application/json`, the data defining the event goes directly in the request body; it is detailed [here](/evenements/structure). Wrapping it in a `data` key is also accepted: both forms are equivalent.
+* If an image is uploaded as a file with the event, the `Content-Type` must be `multipart/form-data`. The event data is then JSON-encoded and placed under a `data` key, the image being a file placed under the `image` key.
 
 ## Update by external identifier
 

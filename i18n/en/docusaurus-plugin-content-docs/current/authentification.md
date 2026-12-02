@@ -88,6 +88,8 @@ const {
 
 Once you have the token, it should be passed as a request header under an `access-token` key as long as it has not expired. Once expired, a new token must be generated.
 
+A token is valid for **one hour**. The `expires_in` value of the response gives its remaining lifetime in seconds. A request made with an expired token receives a `403` code, see [Limits and error codes](/limites-et-erreurs#expired-token).
+
 ##### bash
 
 ```bash

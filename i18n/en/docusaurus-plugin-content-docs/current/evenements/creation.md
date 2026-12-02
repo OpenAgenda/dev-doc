@@ -20,7 +20,12 @@ This route allows creating an event **in the context of an agenda**. This means 
 * A write [authentication](/authentification) via access token is required
 * A `lang` parameter can be specified in the header (`lang:fr`) to simplify formatting for monolingual events
 * For [in-person/on-site](/evenements/structure#attendance-mode) events, they must be linked to a location by its identifier. This identifier must be known at the time of event creation.
-* The data defining the event must be placed under a `data` key in the request body.
+* With `application/json`, the data defining the event goes directly in the request body; it is detailed [here](/evenements/structure). Wrapping it in a `data` key is also accepted: both forms are equivalent.
+* If an image is uploaded as a file with the event, the `Content-Type` must be `multipart/form-data`. The event data is then JSON-encoded and placed under a `data` key, the image being a file placed under the `image` key.
+
+:::note The `data` key in the axios examples
+In the examples below, `data` is the axios option that holds the request body: it is not part of the JSON sent. The first example therefore sends `{"title": ..., "description": ..., "locationUid": ..., "timings": [...]}`.
+:::
 
 ### Examples
 
@@ -186,7 +191,7 @@ form.append('data', JSON.stringify({
     begin: '2025-08-30T10:00:00+0200',
     end: '2025-08-30T11:00:00+0200',
   }]
-));
+}));
 form.append('image', imageStream);
 
 await axios({

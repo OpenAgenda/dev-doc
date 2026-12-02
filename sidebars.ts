@@ -18,6 +18,11 @@ const sidebars: SidebarsConfig = {
     'intro',
     'authentification',
     {
+      type: 'doc',
+      id: 'limites-et-erreurs',
+      label: 'Limites et erreurs'
+    },
+    {
       type: 'category',
       label: 'Agendas',
       link: {

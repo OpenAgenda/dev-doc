@@ -1,0 +1,100 @@
+---
+title: Limites et codes d'erreur
+description: Limites d'écriture et de lecture de l'API, taille des requêtes et codes d'erreur renvoyés
+slug: /limites-et-erreurs
+---
+
+# Limites et codes d'erreur
+
+## Limites d'écriture
+
+Les écritures (créations, mises à jour et suppressions) sont comptées **par compte**, toutes clés et tous jetons d'accès confondus.
+
+| Compte | Limite |
+|---|---|
+| Compte validé par OpenAgenda | 3000 écritures par minute |
+| Compte non encore validé | 10 écritures par minute et 100 écritures par heure |
+
+Un compte qui vient de créer sa première clé secrète n'est pas encore validé. Pour faire valider votre compte ou relever une limite, écrivez à [support@openagenda.com](mailto:support@openagenda.com) en précisant votre usage et le volume attendu.
+
+Une écriture au-delà de la limite n'est pas traitée. L'API répond avec le code `429` et un entête `Retry-After` qui donne le nombre de secondes à attendre avant de réessayer :
+
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 43
+
+{
+  "message": "too many writes: an account OpenAgenda has not validated writes at most 10 times a minute and 100 times an hour; contact support@openagenda.com to raise the limit"
+}
+```
+
+Une requête refusée n'est pas décomptée : attendre le délai indiqué suffit pour reprendre.
+
+## Limites de lecture
+
+Les lectures sont comptées **par clé** : chaque clé peut effectuer jusqu'à **1000 appels par minute**.
+
+Une clé qui dépasse cette limite peut voir ses requêtes refusées avec le code `429`. Quelques pratiques permettent de rester largement en dessous :
+
+* mettre en cache les réponses de votre côté plutôt que d'interroger l'API à chaque affichage de page ;
+* ne demander que les champs utiles avec `includeFields` ;
+* pour une synchronisation, ne reprendre que les événements modifiés depuis le dernier passage avec `updatedAt[gte]`, voir [la lecture des événements](/evenements/lecture).
+
+Si votre usage demande davantage, écrivez à [support@openagenda.com](mailto:support@openagenda.com) en précisant votre usage et le volume attendu.
+
+## Taille des requêtes
+
+* Un corps de requête en `application/json` est limité à 100 Ko. Au-delà, l'API répond `400` avec le message `request body is too large`.
+* Les contraintes sur les images sont détaillées dans [la structure d'un événement](/evenements/structure#image).
+
+## Durée de validité du jeton d'accès
+
+Un jeton d'accès est valide une heure. Voir [Authentification](/authentification#utilisation-du-token).
+
+## Codes d'erreur
+
+Les réponses en erreur sont au format JSON.
+
+| Code | Signification | Corps de la réponse |
+|---|---|---|
+| `400` | Données invalides ou corps de requête illisible | `errors` : la liste des champs en erreur (voir ci-dessous), ou `message` |
+| `401` | Clé secrète invalide à la demande d'un jeton, ou authentification manquante | `message` |
+| `403` | Jeton d'accès absent, invalide ou expiré, clé non reconnue, ou droits insuffisants sur l'agenda | `error` ou `message` |
+| `404` | Agenda, événement, lieu ou route introuvable | `error` ou `message` |
+| `409` | Opération en conflit avec l'état actuel, par exemple le retrait du dernier administrateur d'un agenda | `message` |
+| `429` | [Limite d'écriture](#limites-décriture) ou [de lecture](#limites-de-lecture) atteinte | `message`, avec l'entête `Retry-After` |
+| `500` | Erreur côté serveur | `message`. Si l'erreur persiste, écrivez à [support@openagenda.com](mailto:support@openagenda.com) |
+
+### Erreurs de validation
+
+Lorsqu'un événement ou un lieu est refusé à la création ou à la mise à jour, la réponse `400` détaille chaque champ en erreur :
+
+```json
+{
+  "errors": [
+    {
+      "field": "title",
+      "code": "required",
+      "message": "a string is required",
+      "lang": "fr",
+      "step": "validation"
+    }
+  ]
+}
+```
+
+* `field` : le champ concerné
+* `code` : le code de l'erreur, stable, à utiliser dans vos traitements
+* `message` : une explication en anglais, destinée au développeur
+
+### Jeton expiré
+
+Une écriture faite avec un jeton expiré reçoit un code `403` :
+
+```json
+{
+  "error": "access token is expired"
+}
+```
+
+Il suffit alors de [demander un nouveau jeton](/authentification#obtention-du-token-daccès) et de rejouer la requête.
