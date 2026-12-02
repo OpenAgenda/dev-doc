@@ -32,16 +32,16 @@ Une requête refusée n'est pas décomptée : attendre le délai indiqué suffit
 
 ## Limites de lecture
 
-Les lectures sont soumises à deux limites :
+Les lectures sont comptées **par compte**, toutes clés et tous jetons d'accès confondus, et soumises à deux limites :
 
-| Limite | Valeur | Comptée |
-|---|---|---|
-| Appels | 1000 appels par minute | par clé |
-| Événements lus | 100 000 événements par jour | par compte |
+| Limite | Valeur |
+|---|---|
+| Appels | 1000 appels par minute |
+| Événements lus | 100 000 événements par jour |
 
 Les événements lus sont ceux que renvoient vos lectures et recherches d'événements : une réponse qui liste 100 événements en compte 100.
 
-Une clé ou un compte qui dépasse l'une de ces limites peut voir ses requêtes refusées avec le code `429`. Quelques pratiques permettent de rester largement en dessous :
+Un compte qui dépasse l'une de ces limites peut voir ses requêtes refusées avec le code `429`. Quelques pratiques permettent de rester largement en dessous :
 
 * mettre en cache les réponses de votre côté plutôt que d'interroger l'API à chaque affichage de page ;
 * ne demander que les champs utiles avec `includeFields` ;
