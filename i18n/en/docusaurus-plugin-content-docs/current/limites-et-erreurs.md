@@ -32,9 +32,16 @@ A refused request is not counted: waiting for the given delay is enough to resum
 
 ## Read limits
 
-Reads are counted **per key**: each key can make up to **1000 calls per minute**.
+Reads are subject to two limits:
 
-A key that goes beyond this limit may have its requests refused with code `429`. A few practices keep you well below it:
+| Limit | Value | Counted |
+|---|---|---|
+| Calls | 1000 calls per minute | per key |
+| Events read | 100,000 events per day | per account |
+
+Events read are those returned by your event listings and searches: a response listing 100 events counts as 100.
+
+A key or an account that goes beyond one of these limits may have its requests refused with code `429`. A few practices keep you well below it:
 
 * cache responses on your side rather than calling the API on every page view;
 * request only the fields you need with `includeFields`;
