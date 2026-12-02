@@ -230,6 +230,10 @@ Un script synchronisant la programmation d'un agenda avec une base tiers à inte
 
 ... et dans cet exemple, nous ne nous intéressons qu'aux textes français.
 
+:::tip Avant la mise en production
+Une fois la synchronisation au point, précisez avec `includeFields` (variante courte `if`) les seuls champs dont vous avez besoin. Les réponses sont plus légères et plus rapides, et le volume lu compté dans [les limites de lecture](/limites-et-erreurs#limites-de-lecture) diminue d'autant.
+:::
+
 ```bash
 GET /v2/agendas/{agendaUID}/events?updatedAt[gte]=2025-07-11T13:49:58.000Z&removed=null&monolingual=fr
 ```
