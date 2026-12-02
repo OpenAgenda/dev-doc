@@ -230,6 +230,10 @@ A script synchronizing an agenda's programming with a third-party database at re
 
 ... and in this example, we are only interested in French texts.
 
+:::tip Before going to production
+Once the synchronisation works, use `includeFields` (short form `if`) to list only the fields you need. Responses are lighter and faster, and the volume read counted in [the read limits](/limites-et-erreurs#read-limits) drops accordingly.
+:::
+
 ```bash
 GET /v2/agendas/{agendaUID}/events?updatedAt[gte]=2025-07-11T13:49:58.000Z&removed=null&monolingual=fr
 ```

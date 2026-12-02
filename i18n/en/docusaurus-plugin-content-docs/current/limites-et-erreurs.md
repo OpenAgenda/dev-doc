@@ -41,11 +41,17 @@ Reads are counted **per account**, across all of its keys and access tokens, and
 
 The volume read is the cumulative size of the responses to your event listings and searches. A response of 300 full events weighs far more than a response of 10 identifiers: that weight is what is counted, not the number of events. As a guide, a full event weighs about 6 KB, which is in the order of 80,000 full events per day.
 
-An account that goes beyond one of these limits may have its requests refused with code `429`. A few practices keep you well below it:
+An account that goes beyond one of these limits may have its requests refused with code `429`.
 
-* cache responses on your side rather than calling the API on every page view;
-* for a synchronisation, fetch only the events modified since the last run with `updatedAt[gte]`, see [reading events](/evenements/lecture);
-* request only the fields you need with `includeFields`: it is the most direct way to reduce the volume read.
+These limits are an invitation to read only the data that is useful to you. A well-tuned integration stays far below them.
+
+:::tip Optimising a synchronisation
+* **Choose your fields before going to production.** During development, `detailed=1` lets you discover all the data of an event. Once the synchronisation is ready to move to production, replace it with `includeFields` (short form `if`) listing only the fields you use. It is the most direct way to reduce the volume read. Example: `?if[]=uid&if[]=title&if[]=timings&if[]=location.name`
+* **Fetch only what changed.** After a first full read, limit each run to the events modified since the previous one with `updatedAt[gte]`, and add `removed=null` to also receive deletions. See [Synchronize an event database](/evenements/lecture#synchronize-an-event-database).
+* **Request a single language** with `monolingual` if you only display one.
+* **Adjust the frequency.** A programme rarely changes from one minute to the next: one run per hour, or a few per day, is enough for most uses.
+* **Cache on your side** rather than calling the API on every page view.
+:::
 
 If your use requires more, write to [support@openagenda.com](mailto:support@openagenda.com) describing your use and the volume you expect.
 
