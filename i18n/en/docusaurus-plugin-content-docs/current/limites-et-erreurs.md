@@ -37,16 +37,15 @@ Reads are counted **per account**, across all of its keys and access tokens, and
 | Limit | Value |
 |---|---|
 | Calls | 1000 calls per minute |
-| Events read | 100,000 events per day |
+| Volume read | 1 GB per day |
 
-Events read are those returned by your event listings and searches: a response listing 100 events counts as 100.
+The volume read is the cumulative size of the responses to your event listings and searches. A response of 300 full events weighs far more than a response of 10 identifiers: that weight is what is counted, not the number of events. As a guide, a full event weighs about 6 KB, which is in the order of 160,000 full events per day.
 
 An account that goes beyond one of these limits may have its requests refused with code `429`. A few practices keep you well below it:
 
 * cache responses on your side rather than calling the API on every page view;
-* for a synchronisation, fetch only the events modified since the last run with `updatedAt[gte]`, see [reading events](/evenements/lecture).
-
-Requesting only the fields you need with `includeFields` does not change this count, but makes responses lighter and faster.
+* for a synchronisation, fetch only the events modified since the last run with `updatedAt[gte]`, see [reading events](/evenements/lecture);
+* request only the fields you need with `includeFields`: it is the most direct way to reduce the volume read.
 
 If your use requires more, write to [support@openagenda.com](mailto:support@openagenda.com) describing your use and the volume you expect.
 
