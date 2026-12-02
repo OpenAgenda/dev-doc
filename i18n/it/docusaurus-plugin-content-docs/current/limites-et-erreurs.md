@@ -32,9 +32,16 @@ Una richiesta rifiutata non viene conteggiata: per riprendere è sufficiente att
 
 ## Limiti di lettura
 
-Le letture sono conteggiate **per chiave**: ogni chiave può effettuare fino a **1000 chiamate al minuto**.
+Le letture sono soggette a due limiti:
 
-Una chiave che supera questo limite può vedersi rifiutare le richieste con il codice `429`. Alcune pratiche permettono di restare ampiamente al di sotto:
+| Limite | Valore | Conteggiato |
+|---|---|---|
+| Chiamate | 1000 chiamate al minuto | per chiave |
+| Eventi letti | 100 000 eventi al giorno | per account |
+
+Gli eventi letti sono quelli restituiti dalle letture e dalle ricerche di eventi: una risposta che elenca 100 eventi ne conta 100.
+
+Una chiave o un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`. Alcune pratiche permettono di restare ampiamente al di sotto:
 
 * mettere in cache le risposte dal proprio lato anziché interrogare l'API a ogni visualizzazione di pagina;
 * richiedere solo i campi utili con `includeFields`;
