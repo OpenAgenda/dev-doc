@@ -44,8 +44,9 @@ Les événements lus sont ceux que renvoient vos lectures et recherches d'évén
 Un compte qui dépasse l'une de ces limites peut voir ses requêtes refusées avec le code `429`. Quelques pratiques permettent de rester largement en dessous :
 
 * mettre en cache les réponses de votre côté plutôt que d'interroger l'API à chaque affichage de page ;
-* ne demander que les champs utiles avec `includeFields` ;
 * pour une synchronisation, ne reprendre que les événements modifiés depuis le dernier passage avec `updatedAt[gte]`, voir [la lecture des événements](/evenements/lecture).
+
+Demander uniquement les champs utiles avec `includeFields` ne change pas ce décompte, mais allège et accélère les réponses.
 
 Si votre usage demande davantage, écrivez à [support@openagenda.com](mailto:support@openagenda.com) en précisant votre usage et le volume attendu.
 

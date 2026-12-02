@@ -44,8 +44,9 @@ Events read are those returned by your event listings and searches: a response l
 An account that goes beyond one of these limits may have its requests refused with code `429`. A few practices keep you well below it:
 
 * cache responses on your side rather than calling the API on every page view;
-* request only the fields you need with `includeFields`;
 * for a synchronisation, fetch only the events modified since the last run with `updatedAt[gte]`, see [reading events](/evenements/lecture).
+
+Requesting only the fields you need with `includeFields` does not change this count, but makes responses lighter and faster.
 
 If your use requires more, write to [support@openagenda.com](mailto:support@openagenda.com) describing your use and the volume you expect.
 
