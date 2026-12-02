@@ -37,16 +37,15 @@ Les lectures sont comptées **par compte**, toutes clés et tous jetons d'accès
 | Limite | Valeur |
 |---|---|
 | Appels | 1000 appels par minute |
-| Événements lus | 100 000 événements par jour |
+| Volume lu | 1 Go par jour |
 
-Les événements lus sont ceux que renvoient vos lectures et recherches d'événements : une réponse qui liste 100 événements en compte 100.
+Le volume lu est la taille cumulée des réponses à vos lectures et recherches d'événements. Une réponse de 300 événements complets pèse bien plus qu'une réponse de 10 identifiants : c'est ce poids qui est compté, pas le nombre d'événements. À titre indicatif, un événement complet pèse environ 6 Ko, soit de l'ordre de 160 000 événements complets par jour.
 
 Un compte qui dépasse l'une de ces limites peut voir ses requêtes refusées avec le code `429`. Quelques pratiques permettent de rester largement en dessous :
 
 * mettre en cache les réponses de votre côté plutôt que d'interroger l'API à chaque affichage de page ;
-* pour une synchronisation, ne reprendre que les événements modifiés depuis le dernier passage avec `updatedAt[gte]`, voir [la lecture des événements](/evenements/lecture).
-
-Demander uniquement les champs utiles avec `includeFields` ne change pas ce décompte, mais allège et accélère les réponses.
+* pour une synchronisation, ne reprendre que les événements modifiés depuis le dernier passage avec `updatedAt[gte]`, voir [la lecture des événements](/evenements/lecture) ;
+* ne demander que les champs utiles avec `includeFields` : c'est le moyen le plus direct de réduire le volume lu.
 
 Si votre usage demande davantage, écrivez à [support@openagenda.com](mailto:support@openagenda.com) en précisant votre usage et le volume attendu.
 
