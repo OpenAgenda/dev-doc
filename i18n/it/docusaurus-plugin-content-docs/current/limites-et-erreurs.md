@@ -41,11 +41,17 @@ Le letture sono conteggiate **per account**, sommando tutte le chiavi e tutti i 
 
 Il volume letto è la dimensione complessiva delle risposte alle letture e alle ricerche di eventi. Una risposta con 300 eventi completi pesa molto più di una risposta con 10 identificativi: viene conteggiato questo peso, non il numero di eventi. A titolo indicativo, un evento completo pesa circa 6 kB, cioè nell'ordine di 80 000 eventi completi al giorno.
 
-Un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`. Alcune pratiche permettono di restare ampiamente al di sotto:
+Un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`.
 
-* mettere in cache le risposte dal proprio lato anziché interrogare l'API a ogni visualizzazione di pagina;
-* per una sincronizzazione, recuperare solo gli eventi modificati dall'ultimo passaggio con `updatedAt[gte]`, vedere [la lettura degli eventi](/evenements/lecture);
-* richiedere solo i campi utili con `includeFields`: è il modo più diretto per ridurre il volume letto.
+Questi limiti invitano a leggere soltanto i dati realmente utili. Un'integrazione ben regolata resta molto al di sotto.
+
+:::tip Ottimizzare una sincronizzazione
+* **Scegliere i campi prima del passaggio in produzione.** Durante lo sviluppo, `detailed=1` permette di scoprire tutti i dati di un evento. Quando la sincronizzazione è pronta per la produzione, sostituirlo con `includeFields` (forma breve `if`) indicando soltanto i campi utilizzati. È il modo più diretto per ridurre il volume letto. Esempio: `?if[]=uid&if[]=title&if[]=timings&if[]=location.name`
+* **Recuperare solo ciò che è cambiato.** Dopo una prima lettura completa, limitare ogni passaggio agli eventi modificati dal precedente con `updatedAt[gte]`, aggiungendo `removed=null` per ricevere anche le eliminazioni. Vedere [Sincronizzare una base di dati di eventi](/evenements/lecture#sincronizzare-una-base-di-dati-di-eventi).
+* **Richiedere una sola lingua** con `monolingual` se ne viene mostrata una sola.
+* **Adattare la frequenza.** Una programmazione cambia raramente da un minuto all'altro: un passaggio all'ora, o alcuni al giorno, basta per la maggior parte degli usi.
+* **Mettere in cache dal proprio lato** anziché interrogare l'API a ogni visualizzazione di pagina.
+:::
 
 Se l'uso previsto richiede di più, scrivere a [support@openagenda.com](mailto:support@openagenda.com) precisando l'uso previsto e il volume atteso.
 

@@ -230,6 +230,10 @@ Uno script che sincronizza a intervalli regolari la programmazione di un'agenda 
 
 ... e in questo esempio ci interessano soltanto i testi in francese.
 
+:::tip Prima del passaggio in produzione
+Una volta messa a punto la sincronizzazione, indicare con `includeFields` (forma breve `if`) soltanto i campi necessari. Le risposte sono più leggere e più rapide, e il volume letto conteggiato nei [limiti di lettura](/limites-et-erreurs#limiti-di-lettura) diminuisce di conseguenza.
+:::
+
 ```bash
 GET /v2/agendas/{agendaUID}/events?updatedAt[gte]=2025-07-11T13:49:58.000Z&removed=null&monolingual=fr
 ```
