@@ -1,0 +1,122 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.apiSidebar.category.Agendas": {
+    "message": "Agende",
+    "description": "The label for category Agendas in sidebar apiSidebar"
+  },
+  "sidebar.apiSidebar.category.Événements": {
+    "message": "Eventi",
+    "description": "The label for category Événements in sidebar apiSidebar"
+  },
+  "sidebar.apiSidebar.category.Lieux": {
+    "message": "Luoghi",
+    "description": "The label for category Lieux in sidebar apiSidebar"
+  },
+  "sidebar.apiSidebar.category.Plugins & intégrations": {
+    "message": "Plugin e integrazioni",
+    "description": "The label for category Plugins & intégrations in sidebar apiSidebar"
+  },
+  "sidebar.apiSidebar.category.Guides": {
+    "message": "Guide",
+    "description": "The label for category Guides in sidebar apiSidebar"
+  },
+  "sidebar.apiSidebar.category.Évolutions": {
+    "message": "Evoluzioni",
+    "description": "The label for category Évolutions in sidebar apiSidebar"
+  },
+  "sidebar.apiSidebar.link.OpenAgenda": {
+    "message": "OpenAgenda",
+    "description": "The label for link OpenAgenda in sidebar apiSidebar, linking to https://openagenda.com"
+  },
+  "sidebar.apiSidebar.link.Documentation utilisateur": {
+    "message": "Documentazione utente",
+    "description": "The label for link Documentation utilisateur in sidebar apiSidebar, linking to https://doc.openagenda.com"
+  },
+  "sidebar.apiSidebar.doc.Limites et erreurs": {
+    "message": "Limiti ed errori",
+    "description": "The label for the doc item Limites et erreurs in sidebar apiSidebar, linking to the doc limites-et-erreurs"
+  },
+  "sidebar.apiSidebar.doc.Recherche": {
+    "message": "Ricerca",
+    "description": "The label for the doc item Recherche in sidebar apiSidebar, linking to the doc agendas/recherche"
+  },
+  "sidebar.apiSidebar.doc.Lecture": {
+    "message": "Lettura",
+    "description": "The label for the doc item Lecture in sidebar apiSidebar, linking to the doc lieux/lecture"
+  },
+  "sidebar.apiSidebar.doc.Schémas et champs additionnels": {
+    "message": "Schemi e campi aggiuntivi",
+    "description": "The label for the doc item Schémas et champs additionnels in sidebar apiSidebar, linking to the doc agendas/schemas"
+  },
+  "sidebar.apiSidebar.doc.Sources": {
+    "message": "Fonti",
+    "description": "The label for the doc item Sources in sidebar apiSidebar, linking to the doc agendas/sources"
+  },
+  "sidebar.apiSidebar.doc.Mes agendas": {
+    "message": "Le mie agende",
+    "description": "The label for the doc item Mes agendas in sidebar apiSidebar, linking to the doc agendas/mes-agendas"
+  },
+  "sidebar.apiSidebar.doc.Structure": {
+    "message": "Struttura",
+    "description": "The label for the doc item Structure in sidebar apiSidebar, linking to the doc lieux/structure"
+  },
+  "sidebar.apiSidebar.doc.Création": {
+    "message": "Creazione",
+    "description": "The label for the doc item Création in sidebar apiSidebar, linking to the doc lieux/creation"
+  },
+  "sidebar.apiSidebar.doc.Édition": {
+    "message": "Modifica",
+    "description": "The label for the doc item Édition in sidebar apiSidebar, linking to the doc lieux/edition"
+  },
+  "sidebar.apiSidebar.doc.Suppression": {
+    "message": "Eliminazione",
+    "description": "The label for the doc item Suppression in sidebar apiSidebar, linking to the doc lieux/suppression"
+  },
+  "sidebar.apiSidebar.doc.Membres": {
+    "message": "Membri",
+    "description": "The label for the doc item Membres in sidebar apiSidebar, linking to the doc membres"
+  },
+  "sidebar.apiSidebar.doc.Conditions d'utilisation": {
+    "message": "Condizioni d'uso",
+    "description": "The label for the doc item Conditions d'utilisation in sidebar apiSidebar, linking to the doc licence"
+  },
+  "sidebar.apiSidebar.doc.Code d'intégration": {
+    "message": "Codice di incorporamento",
+    "description": "The label for the doc item Code d'intégration in sidebar apiSidebar, linking to the doc plugins/embeds"
+  },
+  "sidebar.apiSidebar.doc.Extension Typo3": {
+    "message": "Estensione Typo3",
+    "description": "The label for the doc item Extension Typo3 in sidebar apiSidebar, linking to the doc plugins/typo3"
+  },
+  "sidebar.apiSidebar.doc.Plugin Wordpress": {
+    "message": "Plugin Wordpress",
+    "description": "The label for the doc item Plugin Wordpress in sidebar apiSidebar, linking to the doc plugins/wordpress"
+  },
+  "sidebar.apiSidebar.doc.Extension Drupal": {
+    "message": "Estensione Drupal",
+    "description": "The label for the doc item Extension Drupal in sidebar apiSidebar, linking to the doc plugins/drupal"
+  },
+  "sidebar.apiSidebar.doc.Portail node.js": {
+    "message": "Portale node.js",
+    "description": "The label for the doc item Portail node.js in sidebar apiSidebar, linking to the doc plugins/agenda-portal"
+  },
+  "sidebar.apiSidebar.doc.Préparer une source de données": {
+    "message": "Preparare una fonte di dati",
+    "description": "The label for the doc item Préparer une source de données in sidebar apiSidebar, linking to the doc guides/source-de-donnees"
+  },
+  "sidebar.apiSidebar.doc.Droits des clés API": {
+    "message": "Diritti delle chiavi API",
+    "description": "The label for the doc item Droits des clés API in sidebar apiSidebar, linking to the doc evolutions/cles-api"
+  },
+  "sidebar.apiSidebar.doc.Billetterie": {
+    "message": "Biglietteria",
+    "description": "The label for the doc item Billetterie in sidebar apiSidebar, linking to the doc evolutions/billetterie"
+  },
+  "sidebar.apiSidebar.doc.Pour vos agents IA": {
+    "message": "Per i vostri agenti IA",
+    "description": "The label for the doc item Pour vos agents IA in sidebar apiSidebar, linking to the doc agents-ia"
+  }
+}
