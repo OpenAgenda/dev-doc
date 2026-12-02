@@ -44,8 +44,9 @@ Gli eventi letti sono quelli restituiti dalle letture e dalle ricerche di eventi
 Un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`. Alcune pratiche permettono di restare ampiamente al di sotto:
 
 * mettere in cache le risposte dal proprio lato anziché interrogare l'API a ogni visualizzazione di pagina;
-* richiedere solo i campi utili con `includeFields`;
 * per una sincronizzazione, recuperare solo gli eventi modificati dall'ultimo passaggio con `updatedAt[gte]`, vedere [la lettura degli eventi](/evenements/lecture).
+
+Richiedere solo i campi utili con `includeFields` non modifica questo conteggio, ma rende le risposte più leggere e più rapide.
 
 Se l'uso previsto richiede di più, scrivere a [support@openagenda.com](mailto:support@openagenda.com) precisando l'uso previsto e il volume atteso.
 
