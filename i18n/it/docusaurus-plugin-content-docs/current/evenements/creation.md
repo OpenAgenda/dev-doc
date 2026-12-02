@@ -23,10 +23,6 @@ Questa rotta consente la creazione di un evento **nel contesto di un'agenda**. C
 * In `application/json`, i dati che definiscono l'evento vanno inseriti direttamente nel corpo della richiesta; sono descritti in dettaglio [qui](/evenements/structure). È ammesso anche racchiuderli in una chiave `data`: le due forme sono equivalenti.
 * Se con l'evento viene caricata un'immagine tramite file, il `Content-Type` deve essere di tipo `multipart/form-data`; in tal caso i dati dell'evento vanno codificati in JSON e inseriti sotto una chiave `data`, mentre l'immagine è un file inserito sotto la chiave `image`.
 
-:::note La chiave `data` negli esempi axios
-Negli esempi seguenti, `data` è l'opzione di axios che designa il corpo della richiesta: non fa parte del JSON inviato. Il primo esempio invia quindi `{"title": ..., "description": ..., "locationUid": ..., "timings": [...]}`.
-:::
-
 ### Esempi
 
 #### Caso più semplice
@@ -36,25 +32,18 @@ Come minimo, un evento deve avere definite le informazioni seguenti: un titolo, 
 ##### node.js
 
 ```js
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
     'lang': 'fr',
   },
-  data: {
+  body: JSON.stringify({
     title: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
     description: 'De Nicolas Vanier - 2019 / 1h53 - Avec Louis Vazquez, Jean-Paul Rouve, Mélanie Doutey',
     locationUid: getLocationUID(),
@@ -62,8 +51,10 @@ const {
       begin: '2025-08-06T21:30:00.000+0200',
       end: '2025-08-06T23:30:00.000+0200'
     }],
-  }
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### Un evento multilingue
@@ -75,18 +66,13 @@ I campi `title`, `description`, `longDescription`, `keywords` e `conditions` son
 ```js
 ...
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
   },
-  data: {
+  body: JSON.stringify({
     title: {
       fr: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
       en: 'A summer at the movies, open-air cinema - Give me wings',
@@ -100,8 +86,10 @@ const {
       en: ['movies', 'projection'],
     },
     ...
-  },
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### Un evento con campi aggiuntivi
@@ -145,40 +133,34 @@ L'evento creato deve essere associato alla tematica `Culture`:
 ```js
 ...
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
   },
-  data: {
+  body: JSON.stringify({
     title: {
       fr: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
     },
     ...,
     thematique: [61],
-  },
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### Evento con immagine fornita tramite file
 
-##### node.js & axios
+##### node.js
 
 ```js
-import FormData from 'form-data';
-import fs from 'fs';
-import path from 'path';
-import axios from 'axios';
+import { readFile } from 'node:fs/promises';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
-const imageStream = fs.createReadStream(path.resolve('./image.png'));
+const image = new Blob([await readFile('./image.png')], { type: 'image/png' });
 
 const form = new FormData();
 
@@ -192,16 +174,14 @@ form.append('data', JSON.stringify({
     end: '2025-08-30T11:00:00+0200',
   }]
 }));
-form.append('image', imageStream);
+form.append('image', image, 'image.png');
 
-await axios({
+await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
   method: 'POST',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
   headers: {
-    ...form.getHeaders(),
     'access-token': await getAccessToken(),
   },
-  data: form,
+  body: form,
 });
 ```
 
