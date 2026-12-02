@@ -20,7 +20,12 @@ Cette route permet la création d'un événement **dans le contexte d'un agenda*
 * Une [authentification](/authentification) en écriture par jeton d'accès est requise
 * Un paramètre `lang` peut être précisé en entête (`lang:fr`) pour simplifier le formatage d'événements monolingues
 * Pour les événements [physiques/in situ](/evenements/structure#mode-de-participation), il est nécessaire de les lier à un lieu par son identifiant. Ce dernier doit être connu au moment de la création de l'événement.
-* Les données définissant l'événement doivent être placées sous une clé `data` en corps de requête.
+* En `application/json`, les données définissant l'événement sont à placer directement dans le corps de requête, elles sont détaillées [ici](/evenements/structure). Les envelopper dans une clé `data` est également accepté, les deux formes sont équivalentes.
+* Si une image est chargée par fichier avec l'événement, le `Content-Type` doit être de type `multipart/form-data`, auquel cas les données de l'événement sont à encoder en JSON et à placer sous une clé `data`, l'image étant un fichier placé sous la clé `image`.
+
+:::note La clé `data` des exemples axios
+Dans les exemples ci-dessous, `data` est l'option d'axios qui désigne le corps de requête : elle ne fait pas partie du JSON envoyé. Le premier exemple envoie donc `{"title": ..., "description": ..., "locationUid": ..., "timings": [...]}`.
+:::
 
 ### Exemples
 
@@ -186,7 +191,7 @@ form.append('data', JSON.stringify({
     begin: '2025-08-30T10:00:00+0200',
     end: '2025-08-30T11:00:00+0200',
   }]
-));
+}));
 form.append('image', imageStream);
 
 await axios({

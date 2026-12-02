@@ -25,6 +25,10 @@ Les autres clients et le fonctionnement du serveur sont décrits sur [mcp.openag
 
 Le même serveur se lance aussi sur votre machine avec le paquet [`@openagenda/mcp`](https://www.npmjs.com/package/@openagenda/mcp): il agit alors avec les droits de la clé d'API que vous lui donnez.
 
+:::caution L'API v3 n'est pas stabilisée
+L'API v3 est à l'état de brouillon. Jusqu'à la publication de la version `3.0.0`, ses routes, ses paramètres et la forme de ses réponses peuvent changer ou disparaître sans préavis, et le serveur MCP évolue avec elle. Pour une intégration qui doit durer, utilisez l'API v2 que documente ce site.
+:::
+
 Documentation de l'API v3: [api.openagenda.com/v3](https://api.openagenda.com/v3)  
 Contrat OpenAPI de l'API v3: [openapi.yaml](https://api.openagenda.com/v3/openapi.yaml)
 

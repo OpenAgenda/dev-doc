@@ -221,6 +221,23 @@ Les dimensions sont précisées pour chaque variante ainsi que la route où elle
 
 Une image peut être fournie par `URL` ou par fichier lors d'une opération de mise à jour ou de création. Elle doit être publiquement disponible pour pouvoir être chargée dans l'événement. Une fois chargée, elle sera convertie et redimensionnée pour être proposée selon les critères détaillés dans la section précédente.
 
+Contraintes :
+
+* **Formats** : les formats d'image courants sont acceptés (JPEG, PNG, WebP, GIF…). L'image est toujours convertie en `jpeg`.
+* **Poids** : une image fournie par `URL` ne doit pas dépasser 20 Mo.
+* **Dimensions** : pas de minimum. Une image de plus de 64 mégapixels est réduite avant d'être enregistrée.
+* **Par fichier** : la requête doit être en `multipart/form-data`, voir [cet exemple](/evenements/creation#événement-avec-image-fournie-par-fichier).
+
+Une image refusée donne une réponse `400` dont la liste `errors` porte sur le champ `image`, avec l'un des codes suivants :
+
+| Code | Signification |
+|---|---|
+| `url.invalid` | L'URL fournie est mal formée |
+| `image.unreachable` | L'image n'a pas pu être récupérée à l'URL fournie |
+| `size.tooLarge` | L'image dépasse 20 Mo |
+| `format.unknown` | Le fichier n'est pas une image lisible |
+| `size.tooManyPixels` | L'image reste trop grande une fois réduite |
+
 ###### Exemple
 
 ```json
