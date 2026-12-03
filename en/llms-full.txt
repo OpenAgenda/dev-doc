@@ -3235,17 +3235,18 @@ The volume read is the cumulative size of the responses to your event listings a
 
 An account that goes beyond one of these limits may have its requests refused with code `429`.
 
-These limits are an invitation to read only the data that is useful to you. A well-tuned integration stays far below them.
-
-Optimising a synchronisation
-
-* **Choose your fields before going to production.** During development, `detailed=1` lets you discover all the data of an event. Once the synchronisation is ready to move to production, replace it with `includeFields` (short form `if`) listing only the fields you use. It is the most direct way to reduce the volume read. Example: `?if[]=uid&if[]=title&if[]=timings&if[]=location.name`
-* **Fetch only what changed.** After a first full read, limit each run to the events modified since the previous one with `updatedAt[gte]`, and add `removed=null` to also receive deletions. See [Synchronize an event database](https://developers.openagenda.com/en/en/evenements/lecture.md#synchronize-an-event-database).
-* **Request a single language** with `monolingual` if you only display one.
-* **Adjust the frequency.** A programme rarely changes from one minute to the next: one run per hour, or a few per day, is enough for most uses.
-* **Cache on your side** rather than calling the API on every page view.
-
 If your use requires more, write to <support@openagenda.com> describing your use and the volume you expect.
+
+### Reducing the volume read[​](#reducing-the-volume-read "Direct link to Reducing the volume read")
+
+Four parameters reduce the volume of a synchronisation. They are detailed in [reading events](https://developers.openagenda.com/en/en/evenements/lecture.md#synchronize-an-event-database).
+
+| Parameter             | Effect                                                                                           | Example                               |
+| --------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| `includeFields`, `if` | Returns only the listed fields. Use it in place of `detailed=1` as soon as you go to production. | `if[]=uid&if[]=title`                 |
+| `updatedAt[gte]`      | Returns only the events modified since a date.                                                   | `updatedAt[gte]=2026-12-01T06:00:00Z` |
+| `removed`             | With `null`, includes the events removed since the last run.                                     | `removed=null`                        |
+| `monolingual`         | Returns a single language.                                                                       | `monolingual=fr`                      |
 
 ## Request size[​](#request-size "Direct link to Request size")
 

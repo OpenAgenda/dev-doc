@@ -2850,17 +2850,18 @@ Le volume lu est la taille cumulée des réponses à vos lectures et recherches 
 
 Un compte qui dépasse l'une de ces limites peut voir ses requêtes refusées avec le code `429`.
 
-Ces limites invitent à ne lire que les données qui vous sont utiles. Une intégration bien réglée reste très en dessous.
-
-Optimiser une synchronisation
-
-* **Choisir ses champs avant la mise en production.** Pendant le développement, `detailed=1` permet de découvrir toutes les données d'un événement. Une fois la synchronisation prête à passer en production, remplacez-le par `includeFields` (variante courte `if`) avec la liste des seuls champs que vous utilisez. C'est le moyen le plus direct de réduire le volume lu. Exemple : `?if[]=uid&if[]=title&if[]=timings&if[]=location.name`
-* **Ne reprendre que ce qui a changé.** Après une première lecture complète, limitez chaque passage aux événements modifiés depuis le précédent avec `updatedAt[gte]`, et ajoutez `removed=null` pour recevoir aussi les suppressions. Voir [Synchroniser une base de données événementielle](https://developers.openagenda.com/evenements/lecture.md#synchroniser-une-base-de-donn%C3%A9es-%C3%A9v%C3%A9nementielle).
-* **Ne demander qu'une langue** avec `monolingual` si vous n'en affichez qu'une.
-* **Adapter la fréquence.** Une programmation change rarement d'une minute à l'autre : un passage par heure, ou quelques-uns par jour, suffit à la plupart des usages.
-* **Mettre en cache de votre côté** plutôt que d'interroger l'API à chaque affichage de page.
-
 Si votre usage demande davantage, écrivez à <support@openagenda.com> en précisant votre usage et le volume attendu.
+
+### Réduire le volume lu[​](#réduire-le-volume-lu "Lien direct vers Réduire le volume lu")
+
+Quatre paramètres réduisent le volume d'une synchronisation. Ils sont détaillés dans [la lecture des événements](https://developers.openagenda.com/evenements/lecture.md#synchroniser-une-base-de-donn%C3%A9es-%C3%A9v%C3%A9nementielle).
+
+| Paramètre             | Effet                                                                                              | Exemple                               |
+| --------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `includeFields`, `if` | Ne renvoie que les champs listés. À utiliser à la place de `detailed=1` dès la mise en production. | `if[]=uid&if[]=title`                 |
+| `updatedAt[gte]`      | Ne renvoie que les événements modifiés depuis une date.                                            | `updatedAt[gte]=2026-12-01T06:00:00Z` |
+| `removed`             | Avec `null`, inclut les événements retirés depuis le dernier passage.                              | `removed=null`                        |
+| `monolingual`         | Ne renvoie qu'une langue.                                                                          | `monolingual=fr`                      |
 
 ## Taille des requêtes[​](#taille-des-requêtes "Lien direct vers Taille des requêtes")
 
