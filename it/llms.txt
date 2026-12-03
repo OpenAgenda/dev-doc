@@ -1,0 +1,41 @@
+# API OpenAgenda
+
+
+## it
+
+- [Le agende](https://developers.openagenda.com/it/agendas.md): Consultare i parametri e i dati legati a una o più agende, a eccezione degli eventi
+- [Configurazione di un'agenda](https://developers.openagenda.com/it/agendas/lecture.md): Consultare la configurazione, una sintesi del contenuto e lo schema di un'agenda;
+- [Elencare le agende di cui l'account è membro](https://developers.openagenda.com/it/agendas/mes-agendas.md): Un account può essere membro di una o più agende. Questa rotta permette di elencarle
+- [Ricerca](https://developers.openagenda.com/it/agendas/recherche.md): Elencare e ricercare le agende pubblicate e indicizzate su OpenAgenda
+- [Schemi e campi aggiuntivi](https://developers.openagenda.com/it/agendas/schemas.md): Dettaglio del funzionamento dello schema evento di un'agenda e dei campi aggiuntivi.
+- [Elencare le sorgenti di un'agenda](https://developers.openagenda.com/it/agendas/sources.md): Recuperare le informazioni principali delle agende sorgente di un'agenda
+- [Per i vostri agenti IA](https://developers.openagenda.com/it/agents-ia.md): Risorse per gli agenti e gli strumenti IA che lavorano con l'API OpenAgenda
+- [Autenticazione](https://developers.openagenda.com/it/authentification.md): Come autenticarsi prima delle chiamate API in consultazione o in modifica.
+- [Gli eventi di un'agenda](https://developers.openagenda.com/it/evenements.md): Consultare e modificare gli eventi di un'agenda
+- [Creazione di un evento](https://developers.openagenda.com/it/evenements/creation.md): Creare un nuovo evento su un'agenda seguendo il metodo abituale o con un identificativo esterno a OpenAgenda
+- [Modifica di un evento](https://developers.openagenda.com/it/evenements/edition.md): Aggiornare un evento su un'agenda seguendo il metodo abituale o con un identificativo esterno a OpenAgenda
+- [Export JSON](https://developers.openagenda.com/it/evenements/export-json.md): ⚠️ Nota importante: Non utilizzare questo export per nuove implementazioni. Utilizzare le funzioni di lettura descritte qui - L'export JSON documentato qui sarà ritirato definitivamente alla fine del 2025
+- [Migrazione dall'export JSON all'API](https://developers.openagenda.com/it/evenements/export-json-migration.md): L'export JSON, attivo dal 2015 e deprecato dal 2022, giunge a fine vita alla fine del 2025. Occorre prevedere un aggiornamento degli script e delle applicazioni che lo utilizzano per passare all'API v2, attiva dal 2018. Questa guida ha l'obiettivo di fornire gli elementi utili per garantire una migrazione nelle migliori condizioni.
+- [Lettura di eventi](https://developers.openagenda.com/it/evenements/lecture.md): Elencare o consultare un evento di un'agenda
+- [Struttura di un evento](https://developers.openagenda.com/it/evenements/structure.md): Dettagli sui campi standard, sui campi aggiuntivi e sugli altri campi specifici di un'agenda
+- [Eliminazione di un evento](https://developers.openagenda.com/it/evenements/suppression.md): Eliminare un evento o rimuoverlo da un'agenda
+- [Evoluzioni in arrivo](https://developers.openagenda.com/it/evolutions.md): Modifiche previste o in corso di discussione sull'API OpenAgenda
+- [Integrazione dei dati di biglietteria: le offerte](https://developers.openagenda.com/it/evolutions/billetterie.md): Tariffe e disponibilità strutturate degli eventi
+- [Diritti delle chiavi API](https://developers.openagenda.com/it/evolutions/cles-api.md): Scadenza, ambito di autorizzazione e visibilità delle chiavi API
+- [Preparare una fonte di dati](https://developers.openagenda.com/it/guides/source-de-donnees.md): Buone pratiche per la predisposizione di un'esportazione che fungerà da fonte di dati principale per una sincronizzazione verso un OpenAgenda.
+- [Licenza e condizioni d'uso](https://developers.openagenda.com/it/licence.md): Licenza dei dati diffusi dall'API, chiave rights e condizioni di riutilizzo
+- [Luoghi](https://developers.openagenda.com/it/lieux.md): Consultare e modificare i luoghi di un'agenda
+- [Creazione di un luogo](https://developers.openagenda.com/it/lieux/creation.md): Creare un luogo in un'agenda seguendo il metodo abituale o con un identificativo esterno a OpenAgenda
+- [Modifica di un luogo](https://developers.openagenda.com/it/lieux/edition.md): Aggiornare un luogo in un'agenda seguendo il metodo abituale o con un identificativo esterno a OpenAgenda
+- [Lettura dei luoghi](https://developers.openagenda.com/it/lieux/lecture.md): Elencare o consultare un luogo di un'agenda
+- [Struttura di un luogo](https://developers.openagenda.com/it/lieux/structure.md): Dettagli sui campi che compongono un luogo
+- [Eliminazione di un luogo](https://developers.openagenda.com/it/lieux/suppression.md): Eliminare definitivamente un luogo da un'agenda
+- [Limiti e codici di errore](https://developers.openagenda.com/it/limites-et-erreurs.md): Limiti di scrittura e di lettura dell'API, dimensione delle richieste e codici di errore restituiti
+- [I membri di un'agenda](https://developers.openagenda.com/it/membres.md): Elencare
+- [Plugin e integrazioni](https://developers.openagenda.com/it/plugins.md): Integrare il proprio OpenAgenda nel proprio sito web
+- [Portale node.js](https://developers.openagenda.com/it/plugins/agenda-portal.md): Una libreria node.js che permette di distribuire un portale di eventi in white label. È disponibile su npm e su githbub.
+- [Estensione Drupal](https://developers.openagenda.com/it/plugins/drupal.md): Il modulo Drupal permette di integrare le agende ospitate su https://openagenda.com direttamente nel proprio sito Drupal 8, 9 o 10.
+- [Codice di incorporamento](https://developers.openagenda.com/it/plugins/embeds.md): Questo codice è disponibile nella finestra modale di esportazione di qualsiasi agenda pubblicata su OpenAgenda. Permette di integrare facilmente in un sito un'agenda funzionante, con filtri, vista elenco e vista di dettaglio.
+- [Estensione Typo3](https://developers.openagenda.com/it/plugins/typo3.md): L'estensione Typo3 per OpenAgenda permette di integrare una o più agende in white label direttamente nei propri siti Typo3 versione 10.3 o successiva.
+- [Plugin WordPress](https://developers.openagenda.com/it/plugins/wordpress.md): Il plugin WordPress OpenAgenda permette di integrare facilmente gli eventi OpenAgenda nel proprio sito WordPress. È pubblicato nel repository ufficiale wordpress.org ed è disponibile con licenza MIT su github.com.
+- [Introduzione](https://developers.openagenda.com/it/index.md): Documentazione sull'API OpenAgenda e altre informazioni tecniche

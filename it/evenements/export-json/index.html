@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-evenements/export-json" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.8.1">
+<title data-rh="true">Export JSON | API OpenAgenda</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https:/developers.openagenda.com/it/evenements/export-json"><meta data-rh="true" property="og:locale" content="it_IT"><meta data-rh="true" property="og:locale:alternate" content="fr_FR"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="it"><meta data-rh="true" name="docsearch:language" content="it"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Export JSON | API OpenAgenda"><meta data-rh="true" name="description" content="⚠️ Nota importante: Non utilizzare questo export per nuove implementazioni. Utilizzare le funzioni di lettura descritte qui - L&#x27;export JSON documentato qui sarà ritirato definitivamente alla fine del 2025"><meta data-rh="true" property="og:description" content="⚠️ Nota importante: Non utilizzare questo export per nuove implementazioni. Utilizzare le funzioni di lettura descritte qui - L&#x27;export JSON documentato qui sarà ritirato definitivamente alla fine del 2025"><link data-rh="true" rel="icon" href="/it/img/favicon.ico"><link data-rh="true" rel="canonical" href="https:/developers.openagenda.com/it/evenements/export-json"><link data-rh="true" rel="alternate" href="https:/developers.openagenda.com/evenements/export-json" hreflang="fr-FR"><link data-rh="true" rel="alternate" href="https:/developers.openagenda.com/en/evenements/export-json" hreflang="en-US"><link data-rh="true" rel="alternate" href="https:/developers.openagenda.com/it/evenements/export-json" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https:/developers.openagenda.com/evenements/export-json" hreflang="x-default"><script>var _paq=window._paq=window._paq||[];_paq.push(["trackPageView"]),_paq.push(["disableCookies"]),_paq.push(["enableLinkTracking"]),function(){var a="//matomo.openagenda.com/";_paq.push(["setTrackerUrl",a+"matomo.php"]),_paq.push(["setSiteId","3"]);var e=document,p=e.createElement("script"),t=e.getElementsByTagName("script")[0];p.async=!0,p.src=a+"matomo.js",t.parentNode.insertBefore(p,t)}()</script>
+<script>window.$crisp=[],window.CRISP_WEBSITE_ID="ec7a439d-5932-4856-9fb6-4f235c9fba52",d=document,s=d.createElement("script"),s.src="https://client.crisp.chat/l.js",s.async=1,d.getElementsByTagName("head")[0].appendChild(s)</script><link rel="stylesheet" href="/it/assets/css/styles.c9ce08bb.css">
+<script src="/it/assets/js/runtime~main.0ad925c8.js" defer="defer"></script>
+<script src="/it/assets/js/main.981db0fe.js" defer="defer"></script>
+</head>
+<body class="navigation-with-keyboard">
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t="light";var e=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",e||t),document.documentElement.setAttribute("data-theme-choice",e||t)}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/it/img/openagenda.svg"><link rel="preload" as="image" href="/it/img/openagenda-dark.svg"><div role="region" aria-label="Passa al contenuto principale"><a class="skipToContent_qFJu" href="#__docusaurus_skipToContent_fallback">Passa al contenuto principale</a></div><nav aria-label="Principale" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Attiva/disattiva la barra di navigazione" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/it/"><div class="navbar__logo"><img src="/it/img/openagenda.svg" alt="Logo OpenAgenda" class="themedComponent_lp3r themedComponent--light_rWWm"><img src="/it/img/openagenda-dark.svg" alt="Logo OpenAgenda" class="themedComponent_lp3r themedComponent--dark_pdTq"></div><b class="navbar__title text--truncate">Documentazione API</b></a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/OpenAgenda/dev-doc" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_M4qA"><use href="#theme-svg-external-link"></use></svg></a><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_NhDD"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Italiano</a><ul class="dropdown__menu"><li><a href="/evenements/export-json" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="fr-FR">Français</a></li><li><a href="/en/evenements/export-json" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en-US">English</a></li><li><a href="/it/evenements/export-json" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="it-IT">Italiano</a></li></ul></div><div class="toggle_QZBE colorModeToggle_XNxq"><button class="clean-btn toggleButton_vWp9 toggleButtonDisabled_jOPK" type="button" disabled="" title="modalità di sistema" aria-label="Passa dalla modalità scura a quella chiara (attualmente modalità di sistema)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon__zbX lightToggleIcon_GSBV"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon__zbX darkToggleIcon_Rf3F"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon__zbX systemToggleIcon_EdsT"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_avET"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_NEu7"><div class="docsWrapper_bwq_"><button aria-label="Torna indietro all&#x27;inizio" class="clean-btn theme-back-to-top-button backToTopButton_Pgqu" type="button"></button><div class="docRoot_z1Xr"><main class="docMainContainer_SqOd docMainContainerEnhanced_scUg"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_sApj"><div class="docItemContainer_Hi0Z"><article><div class="tocCollapsible_cTnQ theme-doc-toc-mobile tocMobile_zspE"><button type="button" class="clean-btn tocCollapsibleButton_ie8F">Su questa pagina</button></div><div class="theme-doc-markdown markdown"><header><h1>Export JSON</h1></header>
+<p>⚠️ <strong>Nota importante:</strong> Non utilizzare questo export per nuove implementazioni. Utilizzare <a href="/it/evenements/lecture">le funzioni di lettura descritte qui</a> - L&#x27;export JSON documentato qui sarà ritirato definitivamente alla fine del 2025</p>
+<p><a href="/it/evenements/export-json-migration">È disponibile una guida</a> che descrive i principali elementi da considerare per una migrazione.</p>
+<p>Utilizzare questo export per sfruttare gli eventi pubblicati di un&#x27;agenda dalla propria applicazione o dal proprio sito web.</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json</span><br></span></code></pre></div></div>
+<p>L&#x27;<strong>uid</strong> dell&#x27;agenda è visibile in fondo alla barra laterale della pagina dell&#x27;agenda.</p>
+<p>Una chiamata restituisce le informazioni seguenti:</p>
+<ul>
+<li><strong>total</strong>: il numero totale di eventi dell&#x27;agenda che corrispondono alla richiesta</li>
+<li><strong>limit:</strong> il numero massimo di eventi presenti nella risposta</li>
+<li><strong>offset</strong>: la posizione degli eventi forniti nella chiave <strong>events</strong> rispetto all&#x27;elenco completo degli eventi che corrispondono alla richiesta</li>
+<li><strong>events</strong>: l&#x27;elenco degli eventi della porzione corrente</li>
+</ul>
+<p>Aggiungere la chiave del proprio account OpenAgenda per ottenere prestazioni migliori nelle richieste. Nei periodi di carico elevato, le richieste effettuate senza chiave saranno le prime a risentirne.</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?key={cléDeVotreCompteOA}</span><br></span></code></pre></div></div>
+<h2 class="anchor anchorWithStickyNavbar_mByp" id="navigazione">Navigazione<a href="#navigazione" class="hash-link" aria-label="Link diretto a Navigazione" title="Link diretto a Navigazione">​</a></h2>
+<p>Per navigare nell&#x27;elenco, utilizzare il parametro &quot;page&quot; oppure &quot;limit&quot; e &quot;offset&quot;. Se si utilizza page, gli eventi vengono paginati a gruppi di 20.</p>
+<p>Esempio:</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?page=2</span><br></span></code></pre></div></div>
+<p>oppure:</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?limit=100&amp;offset=200</span><br></span></code></pre></div></div>
+<p>Il valore massimo possibile per limit è 300.</p>
+<h2 class="anchor anchorWithStickyNavbar_mByp" id="filtri">Filtri<a href="#filtri" class="hash-link" aria-label="Link diretto a Filtri" title="Link diretto a Filtri">​</a></h2>
+<p>I filtri sono indicati in una chiave <strong>oaq</strong> della richiesta e funzionano in modo identico a quelli utilizzati nelle pagine agenda di <a href="https://openagenda.com" target="_blank" rel="noopener noreferrer">OpenAgenda</a></p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?oaq\[passed\]=1&amp;oaq\[tags\]\[\]=cinema</span><br></span></code></pre></div></div>
+<p><strong>passed</strong>: Includere gli eventi passati.</p>
+<ul>
+<li>oaq[passed]=0 : (valore predefinito) gli eventi passati sono esclusi dai risultati</li>
+<li>oaq[passed]=1 : gli eventi passati sono inclusi</li>
+</ul>
+<p><strong>featured</strong>: Limitare i risultati agli eventi in evidenza</p>
+<ul>
+<li>oaq[featured]=1 : restituire solo gli eventi in evidenza</li>
+<li>oaq[featured]=0 : escludere gli eventi in evidenza</li>
+</ul>
+<p>Per filtrare per paese, aggiungere il codice del paese come parametro. Esempio:</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?oaq\[countryCode\]=de</span><br></span></code></pre></div></div>
+<p><strong>lang</strong>: Restituire solo gli eventi inseriti in una determinata lingua</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?oaq\[lang\]=de</span><br></span></code></pre></div></div>
+<p><strong>tags</strong>: Limitare i risultati agli eventi associati ai valori a scelta singola o multipla indicati in questa chiave. Nei risultati compariranno solo gli eventi associati a tutti i tag.</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?oaq\[tags\]\[\]=patrimoine&amp;oaq\[tags\]\[\]=exposition-visite</span><br></span></code></pre></div></div>
+<p><strong>tagsOperator</strong>: Cambiare l&#x27;operatore applicato alla selezione di tag indicata.</p>
+<ul>
+<li>oaq[tagsOperator]=and : valore predefinito. Ogni evento deve essere associato a tutti i tag indicati nella richiesta</li>
+<li>oaq[tagsOperator]=or : Ogni evento deve essere associato ad almeno uno dei tag indicati per comparire nei risultati</li>
+</ul>
+<p><strong>lat, lng, radius</strong>: Effettuare una ricerca centrata su un punto geografico, delimitata da un raggio in km</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/{uid}/events.json?oaq\[lat\]=43.94&amp;oaq\[lng\]=2.133&amp;oaq\[radius\]=3</span><br></span></code></pre></div></div>
+<p><strong>neLat, neLng, swLat, swLng</strong> : Delimitare una ricerca a un riquadro geografico</p>
+<p><strong>updatedAtAfter</strong> : limitare una ricerca agli eventi aggiornati più di recente</p>
+<ul>
+<li>Esempio: <a href="https://openagenda.com/fetedelascience2019%5C_bretagne?oaq%5C%5BupdatedAtAfter%5C%5D=2019-10-04T14:25" target="_blank" rel="noopener noreferrer">https://openagenda.com/fetedelascience2019\_bretagne?oaq\[updatedAtAfter\]=2019-10-04T14:25</a></li>
+</ul>
+<p><strong>filtro per date</strong> : oaq[from]=2016-07-13&amp;oaq[to]=2016-07-17</p>
+<p><strong>filtro per etichetta</strong> : oaq[tags][]=slug</p>
+<p><strong>filtro per luogo</strong> : oaq[location]=73516559</p>
+<p><strong>filtro per uno o più eventi</strong>: oaq[uids][]=uidev1&amp;oaq[uids][]=uidev2</p>
+<p><strong>filtro per luoghi con un riferimento esterno</strong> : oaq[locationExtId]=someextref123</p>
+<p><strong>filtro per zona geografica</strong> : oaq[neLat]=49.368&amp;oaq[neLng]=2.153&amp;oaq[swLat]=44.887&amp;oaq[swLng]=-4.87</p>
+<p><strong>filtro per prossimità geografica</strong> : ?geolocate=   Attenzione, funziona solo sugli URL in HTTPS.</p>
+<p><strong>filtro per organizzazione</strong> : oaq[org]=code-organisation</p>
+<p><strong>filtro su ricerca libera</strong> : oaq[what]=alaouanagaine</p>
+<p><strong>filtro accessibilità</strong>: oaq[accessibility][]=mi&amp;oaq[accessibility][]=pi</p>
+<p><strong>filtro ricerca mirata: città</strong> : oaq[what]=paris&amp;oaq[scope]=city</p>
+<p><strong>filtro ricerca mirata: quartiere</strong> : oaq[what]=Centre-Ville&amp;oaq[scope]=district (<a href="https://openagenda.com/arles-agenda?oaq%5Bwhat%5D=Centre%20Ville&amp;oaq%5Bscope%5D=district" target="_blank" rel="noopener noreferrer">esempio ad Arles, quartiere Centre-ville</a>)</p>
+<p><strong>filtro ricerca mirata: dipartimento</strong> : oaq[what]=Charente&amp;oaq[scope]=department</p>
+<p><strong>filtro ricerca mirata: regione</strong> : oaq[what]=Bretagne&amp;oaq[scope]=region</p>
+<p><strong>ambiti possibili per la ricerca</strong> : title, description, keywords, placename, city, region, department, postcode, district, country, category, tags</p>
+<p><strong>Nota</strong> : è possibile combinare i filtri per una selezione più precisa (utilizzando &quot;&amp;&quot;), es.: <a href="https://openagenda.com/agendas/84693279/events.json?oaq%5Buids%5D%5B%5D=95031995&amp;oaq%5Buids%5D%5B%5D=81710536" target="_blank" rel="noopener noreferrer">https://openagenda.com/agendas/84693279/events.json?oaq[uids][]=95031995&amp;oaq[uids][]=81710536</a></p>
+<h2 class="anchor anchorWithStickyNavbar_mByp" id="ordinamenti">Ordinamenti<a href="#ordinamenti" class="hash-link" aria-label="Link diretto a Ordinamenti" title="Link diretto a Ordinamenti">​</a></h2>
+<p>L&#x27;ordinamento predefinito colloca per primi gli eventi in evidenza, seguiti dagli eventi ordinati per occorrenza più vicina. Le alternative di ordinamento sono le seguenti:</p>
+<p>Prima gli eventi aggiornati più di recente:</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/85158148/events.json?oaq\[order\]=update</span><br></span></code></pre></div></div>
+<p>Prima le prossime occorrenze in arrivo:</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/85158148/events.json?oaq\[order\]=upcoming</span><br></span></code></pre></div></div>
+<p>Prima le ultime occorrenze:</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/85158148/events.json?oaq\[order\]=latest</span><br></span></code></pre></div></div>
+<p>Prima gli eventi più vicini (i parametri oaq[lat] e oaq[lng] devono essere indicati):</p>
+<div class="language-bash codeBlockContainer_qvZs theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_m548"><pre tabindex="0" class="prism-code language-bash codeBlock__BrZ thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xmsM"><span class="token-line" style="color:#393A34"><span class="token plain">https://openagenda.com/agendas/85158148/events.json?oaq\[order\]=proximity</span><br></span></code></pre></div></div>
+<h2 class="anchor anchorWithStickyNavbar_mByp" id="struttura-di-un-evento-dellexport">Struttura di un evento dell&#x27;export<a href="#struttura-di-un-evento-dellexport" class="hash-link" aria-label="Link diretto a Struttura di un evento dell&#x27;export" title="Link diretto a Struttura di un evento dell&#x27;export">​</a></h2>
+<p>Ecco l&#x27;elenco dei campi disponibili per ogni evento presente nell&#x27;export:</p>
+<ul>
+<li>
+<p><strong>uid</strong>: identificativo univoco dell&#x27;evento</p>
+</li>
+<li>
+<p><strong>slug</strong>: variante del titolo utilizzabile per un url (es.: lo slug di &quot;L&#x27;événement&quot; è &#x27;l-evenement&#x27;</p>
+</li>
+<li>
+<p><strong>canonicalUrl</strong>: url canonico dell&#x27;evento</p>
+</li>
+<li>
+<p><strong>title</strong>: Campo multilingue. Titolo dell&#x27;evento</p>
+</li>
+<li>
+<p><strong>description</strong>: Campo multilingue. Descrizione breve dell&#x27;evento.</p>
+</li>
+<li>
+<p><strong>longDescription</strong>:Facoltativo<!-- -->. Campo multilingue Markdown. Descrizione lunga dell&#x27;evento.</p>
+</li>
+<li>
+<p><strong>keywords</strong>:Facoltativo<!-- -->. Campo multilingue di elenchi. Parole chiave dell&#x27;evento</p>
+</li>
+<li>
+<p><strong>html</strong>: Facoltativo. Variante HTML del campo <strong>longDescription</strong></p>
+</li>
+<li>
+<p><strong>image</strong>: Facoltativo. immagine formattata dell&#x27;evento. Ridimensionata per rientrare in una larghezza di 600px. In formato jpg</p>
+</li>
+<li>
+<p><strong>thumbnail</strong>: Facoltativo. Miniatura dell&#x27;evento ( 200x200 pixel ) in formato jpg</p>
+</li>
+<li>
+<p><strong>originalImage</strong>:Facoltativo<!-- -->. Immagine nelle dimensioni originali in formato jpg.</p>
+</li>
+<li>
+<p><strong>age</strong>:Facoltativo<!-- -->. Età del pubblico di riferimento ( valore predefinito: null ). Se definito, oggetto <code>{ min, max }</code></p>
+</li>
+<li>
+<p><strong>accessibility[]</strong>: Elenco. Disponibilità di strutture per persone con disabilità motoria ( mi ), psichica ( pi ), uditiva ( hi ), visiva ( vi ), mentale ( mei )</p>
+</li>
+<li>
+<p><strong>updatedAt</strong>: data dell&#x27;ultimo aggiornamento dell&#x27;evento</p>
+</li>
+<li>
+<p><strong>range</strong>: Campo multilingue. Riepilogo degli orari.</p>
+</li>
+<li>
+<p><strong>imageCredits</strong>: Facoltativo. Crediti dell&#x27;immagine associata</p>
+</li>
+<li>
+<p><strong>conditions</strong>: Facoltativo. Campo multilingue. Condizioni di accesso all&#x27;evento ( tariffe, gratuità, iscrizione obbligatoria.. )</p>
+</li>
+<li>
+<p><strong>registration[]</strong>: elenco delle modalità di iscrizione</p>
+</li>
+<li>
+<p><strong>value</strong>: valore</p>
+</li>
+<li>
+<p><strong>type</strong>: tipo del valore: &quot;phone&quot;: telefono, &quot;email&quot;: email, &quot;link&quot;: collegamento ipertestuale</p>
+</li>
+<li>
+<p><strong>prefix</strong>: utile per comporre un link html. &quot;mailto:&quot; o &quot;tel:&quot;</p>
+</li>
+<li>
+<p><strong>firstDate:</strong> &quot;2020-03-10&quot;</p>
+</li>
+<li>
+<p><strong>firstTimeStart:</strong> &quot;20:30&quot;</p>
+</li>
+<li>
+<p><strong>firstTimeEnd:</strong> &quot;22:00&quot;</p>
+</li>
+<li>
+<p><strong>lastDate:</strong> &quot;2020-03-10&quot;</p>
+</li>
+<li>
+<p><strong>lastTimeStart:</strong> &quot;20:30&quot;</p>
+</li>
+<li>
+<p><strong>lastTimeEnd:</strong> &quot;22:00&quot;</p>
+</li>
+<li>
+<p><strong>origin</strong>: agenda in cui l&#x27;evento è stato inserito</p>
+</li>
+<li>
+<p><strong>uid</strong>: identificativo univoco dell&#x27;agenda di origine</p>
+</li>
+<li>
+<p><strong>title</strong>: titolo dell&#x27;agenda di origine</p>
+</li>
+<li>
+<p><strong>url</strong>: url associato all&#x27;agenda di origine</p>
+</li>
+<li>
+<p><strong>slug</strong>: codice url dell&#x27;agenda di origine</p>
+</li>
+<li>
+<p><strong>oaUrl</strong>: url OpenAgenda dell&#x27;agenda di origine</p>
+</li>
+<li>
+<p><strong>timings[]</strong></p>
+</li>
+<li>
+<p><strong>start</strong>: ora di inizio ( formato 2018-09-29T12:00:00.000Z )</p>
+</li>
+<li>
+<p><strong>end</strong>: ora di fine ( stesso formato )</p>
+</li>
+<li>
+<p><strong>location</strong>: luogo in cui si svolge l&#x27;evento</p>
+</li>
+<li>
+<p><strong>uid</strong>: identificativo univoco del luogo</p>
+</li>
+<li>
+<p><strong>name</strong>: nome del luogo</p>
+</li>
+<li>
+<p><strong>slug</strong>: nome del luogo codificato per url</p>
+</li>
+<li>
+<p><strong>address</strong>: indirizzo completo del luogo</p>
+</li>
+<li>
+<p><strong>image</strong>: Facoltativo. immagine del luogo</p>
+</li>
+<li>
+<p><strong>imageCredits</strong>: Facoltativo. crediti dell&#x27;immagine del luogo</p>
+</li>
+<li>
+<p><strong>postalCode</strong>: Facoltativo. codice postale</p>
+</li>
+<li>
+<p><strong>city</strong>:Facoltativo<!-- -->. città / comune</p>
+</li>
+<li>
+<p><strong>district</strong>:Facoltativo<!-- -->. quartiere</p>
+</li>
+<li>
+<p><strong>department</strong>:Facoltativo<!-- -->. dipartimento</p>
+</li>
+<li>
+<p><strong>region</strong>:Facoltativo<!-- -->. regione</p>
+</li>
+<li>
+<p><strong>countryCode</strong>: codice del paese</p>
+</li>
+<li>
+<p><strong>latitude</strong>: coordinata geografica</p>
+</li>
+<li>
+<p><strong>longitude</strong>: coordinata geografica</p>
+</li>
+<li>
+<p><strong>description</strong>:Facoltativo<!-- -->. Campo multilingue. Descrizione del luogo.</p>
+</li>
+<li>
+<p><strong>access</strong>:Facoltativo<!-- -->. Campo multilingue. Accesso al luogo</p>
+</li>
+<li>
+<p><strong>website</strong>:Facoltativo<!-- -->. sito web del luogo</p>
+</li>
+<li>
+<p><strong>links[]</strong>: altri link ( facebook, twitter, ecc. )</p>
+</li>
+<li>
+<p><strong>insee</strong>:Facoltativo<!-- -->. codice insee del comune</p>
+</li>
+<li>
+<p><strong>phone</strong>:Facoltativo<!-- -->. numero di telefono del luogo</p>
+</li>
+<li>
+<p><strong>timezone</strong>: fuso orario ( es.: Europe/Paris )</p>
+</li>
+<li>
+<p><strong>updatedAt</strong>: ora e data dell&#x27;ultimo aggiornamento</p>
+</li>
+<li>
+<p><strong>country</strong>: Campo multilingue. Etichette del paese e codice.</p>
+</li>
+<li>
+<p><strong>extId</strong>: un identificativo dell&#x27;evento esterno a OpenAgenda</p>
+</li>
+<li>
+<p><strong>tagGroups[]</strong>: Campi personalizzati: gruppi di tag</p>
+</li>
+<li>
+<p><strong>name</strong>: Nome del gruppo</p>
+</li>
+<li>
+<p><strong>access</strong>: accesso in lettura ( public, private )</p>
+</li>
+<li>
+<p><strong>slug</strong>: nome codificato per url</p>
+</li>
+<li>
+<p><strong>tags[]</strong>: elenco dei tag</p>
+</li>
+<li>
+<p><strong>label</strong>: etichetta di un tag</p>
+</li>
+<li>
+<p><strong>slug</strong>: codice url di un tag</p>
+</li>
+<li>
+<p><strong>id</strong>: identificativo di un tag</p>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_mByp" id="opzioni">Opzioni<a href="#opzioni" class="hash-link" aria-label="Link diretto a Opzioni" title="Link diretto a Opzioni">​</a></h2>
+<ul>
+<li><strong>include_embedded</strong>: aggiungere questo parametro all&#x27;url per includere i contenuti arricchiti nei campi html degli eventi. Esempio: <a href="https://openagenda.com/agendas/85158148/events.json?oaq%5C%5Bfeatured%5C%5D=1&amp;include%5C_embedded=1" target="_blank" rel="noopener noreferrer">https://openagenda.com/agendas/85158148/events.json?oaq\[featured\]=1&amp;include\_embedded=1</a></li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"><a href="https://github.com/OpenAgenda/dev-doc/docs/evenements/export-json.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_wcDT" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Modifica questa pagina</a></div><div class="col lastUpdated_dpxN"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Pagina del documento"></nav></div></div><div class="col col--3"><div class="tableOfContents_YScx thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#navigazione" class="table-of-contents__link toc-highlight">Navigazione</a></li><li><a href="#filtri" class="table-of-contents__link toc-highlight">Filtri</a></li><li><a href="#ordinamenti" class="table-of-contents__link toc-highlight">Ordinamenti</a></li><li><a href="#struttura-di-un-evento-dellexport" class="table-of-contents__link toc-highlight">Struttura di un evento dell&#39;export</a></li><li><a href="#opzioni" class="table-of-contents__link toc-highlight">Opzioni</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentazione</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://doc.openagenda.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Documentazione utente<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_M4qA"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Seguiteci!</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://bsky.app/profile/openagenda.com" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bluesky<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_M4qA"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.linkedin.com/company/openagenda" target="_blank" rel="noopener noreferrer" class="footer__link-item">LinkedIn<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_M4qA"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://bsky.app/profile/openagendastatus.bsky.social" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stato della piattaforma e dell&#x27;API<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_M4qA"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Altri link</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/OpenAgenda/oa-public" target="_blank" rel="noopener noreferrer" class="footer__link-item">Un po&#x27; di software libero<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_M4qA"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 OpenAgenda SAS</div></div></div></footer></div>
+</body>
+</html>

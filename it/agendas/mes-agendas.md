@@ -1,0 +1,40 @@
+# Elencare le agende di cui l'account è membro
+
+```
+GET /v2/me/agendas
+```
+
+Consultare le agende di cui l'utente autenticato è membro
+
+## In breve[​](#in-breve "Link diretto a In breve")
+
+* È richiesta un'[autenticazione](https://developers.openagenda.com/it/it/authentification.md) in lettura o tramite token di accesso.
+
+## Navigazione[​](#navigazione "Link diretto a Navigazione")
+
+| Chiave | Tipo   | Descrizione                                                                                                        |
+| ------ | ------ | ------------------------------------------------------------------------------------------------------------------ |
+| after  | intero | Chiave da fornire per recuperare l'insieme successivo. Viene indicata nella risposta dell'ultima chiamata ricevuta |
+| limit  | intero | Definisce il numero di item recuperati per chiamata. Valore predefinito: **20**. Valore massimo possibile: **100** |
+
+## Risposta[​](#risposta "Link diretto a Risposta")
+
+| Chiave | Tipo       | Descrizione                                                                        |
+| ------ | ---------- | ---------------------------------------------------------------------------------- |
+| total  | intero     | Il numero totale di membri                                                         |
+| items  | oggetto\[] | L'elenco delle coppie agenda/membro                                                |
+| after  | intero     | Valore da inserire nella chiamata successiva per recuperare il segmento successivo |
+
+Per ogni item dell'elenco fornito, sono indicate le informazioni seguenti:
+
+| Chiave              | Tipo     | Descrizione                                             |
+| ------------------- | -------- | ------------------------------------------------------- |
+| uid                 | intero   | Identificativo dell'agenda                              |
+| title               | testo    | Titolo dell'agenda                                      |
+| slug                | testo    | Codice URL dell'agenda                                  |
+| member.userUid      | intero   | Identificativo del membro                               |
+| member.name         | testo    | Nome utente o nome                                      |
+| member.email        | e-mail   | E-mail del membro                                       |
+| member.phone        | telefono | Numero di telefono                                      |
+| member.organization | testo    | Organismo rappresentato                                 |
+| member.role         | testo    | Ruolo del membro: administrator, moderator, contributor |
