@@ -43,17 +43,18 @@ Il volume letto è la dimensione complessiva delle risposte alle letture e alle 
 
 Un account che supera uno di questi limiti può vedersi rifiutare le richieste con il codice `429`.
 
-Questi limiti invitano a leggere soltanto i dati realmente utili. Un'integrazione ben regolata resta molto al di sotto.
-
-:::tip Ottimizzare una sincronizzazione
-* **Scegliere i campi prima del passaggio in produzione.** Durante lo sviluppo, `detailed=1` permette di scoprire tutti i dati di un evento. Quando la sincronizzazione è pronta per la produzione, sostituirlo con `includeFields` (forma breve `if`) indicando soltanto i campi utilizzati. È il modo più diretto per ridurre il volume letto. Esempio: `?if[]=uid&if[]=title&if[]=timings&if[]=location.name`
-* **Recuperare solo ciò che è cambiato.** Dopo una prima lettura completa, limitare ogni passaggio agli eventi modificati dal precedente con `updatedAt[gte]`, aggiungendo `removed=null` per ricevere anche le eliminazioni. Vedere [Sincronizzare una base di dati di eventi](/evenements/lecture#sincronizzare-una-base-di-dati-di-eventi).
-* **Richiedere una sola lingua** con `monolingual` se ne viene mostrata una sola.
-* **Adattare la frequenza.** Una programmazione cambia raramente da un minuto all'altro: un passaggio all'ora, o alcuni al giorno, basta per la maggior parte degli usi.
-* **Mettere in cache dal proprio lato** anziché interrogare l'API a ogni visualizzazione di pagina.
-:::
-
 Se l'uso previsto richiede di più, scrivere a [support@openagenda.com](mailto:support@openagenda.com) precisando l'uso previsto e il volume atteso.
+
+### Ridurre il volume letto
+
+Quattro parametri riducono il volume di una sincronizzazione. Sono descritti in dettaglio nella [lettura degli eventi](/evenements/lecture#sincronizzare-una-base-di-dati-di-eventi).
+
+| Parametro | Effetto | Esempio |
+|---|---|---|
+| `includeFields`, `if` | Restituisce solo i campi elencati. Da usare al posto di `detailed=1` fin dal passaggio in produzione. | `if[]=uid&if[]=title` |
+| `updatedAt[gte]` | Restituisce solo gli eventi modificati a partire da una data. | `updatedAt[gte]=2026-12-01T06:00:00Z` |
+| `removed` | Con `null`, include gli eventi rimossi dall'ultimo passaggio. | `removed=null` |
+| `monolingual` | Restituisce una sola lingua. | `monolingual=fr` |
 
 ## Dimensione delle richieste
 
