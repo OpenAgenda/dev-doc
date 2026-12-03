@@ -21,3 +21,63 @@
   --ifm-color-primary-lightest: #9dc7f1;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/*
+ * Callouts (tip, note, caution…): no fill, no rounded corners, no icon.
+ * A left bar alone sets them apart, and its colour carries the meaning.
+ */
+.theme-admonition.alert {
+  --ifm-alert-background-color: transparent;
+  --ifm-alert-background-color-highlight: rgba(0, 0, 0, 0.05);
+  --ifm-alert-foreground-color: var(--ifm-font-color-base);
+  --ifm-alert-border-color: #5c5c5c;
+  --ifm-alert-border-radius: 0;
+  --ifm-alert-border-left-width: 4px;
+  --ifm-alert-padding-vertical: 0.125rem;
+  --ifm-alert-padding-horizontal: 1.125rem;
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary);
+  --ifm-link-decoration: none;
+  --ifm-link-hover-decoration: underline;
+  padding-right: 0;
+  box-shadow: none;
+}
+
+[data-theme='dark'] .theme-admonition.alert {
+  --ifm-alert-background-color-highlight: rgba(255, 255, 255, 0.1);
+  --ifm-alert-border-color: #b8b8b8;
+}
+
+.theme-admonition-tip.alert,
+.theme-admonition-info.alert {
+  --ifm-alert-border-color: var(--ifm-color-primary);
+}
+
+.theme-admonition-caution.alert,
+.theme-admonition-warning.alert {
+  --ifm-alert-border-color: #d6920a;
+}
+
+[data-theme='dark'] .theme-admonition-caution.alert,
+[data-theme='dark'] .theme-admonition-warning.alert {
+  --ifm-alert-border-color: #f4aa15;
+}
+
+.theme-admonition-danger.alert {
+  --ifm-alert-border-color: #c53030;
+}
+
+[data-theme='dark'] .theme-admonition-danger.alert {
+  --ifm-alert-border-color: #fc8181;
+}
+
+.theme-admonition [class*='admonitionIcon'] {
+  display: none;
+}
+
+.theme-admonition [class*='admonitionHeading'] {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.05rem;
+  text-transform: none;
+  margin-bottom: 0.4rem;
+}
