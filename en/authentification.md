@@ -11,10 +11,6 @@ Keys are created from [the API section](https://openagenda.com/settings/apiKey) 
 | **Public** | `oa_pk_` | What a signed-out visitor sees: the **published** events of public agendas                                                               | Can be placed in a web page                  |
 | **Secret** | `oa_sk_` | What you see when signed in, according to your role on each agenda (events to review, refused events, restricted fields). Can also write | **Server side only**, never in a page's code |
 
-A public key does not act as you
-
-Even if you administer an agenda, a public key reads it as an anonymous visitor. To read unpublished events, use a secret key.
-
 The authentication procedure differs depending on whether you want to read or edit content. The procedure for editing will also work for reading.
 
 ## Read Only[​](#read-only "Direct link to Read Only")

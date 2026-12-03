@@ -20,7 +20,7 @@ Lo stesso server può essere avviato anche sulla propria macchina con il pacchet
 
 L'API v3 non è stabilizzata
 
-L'API v3 è allo stato di bozza. Fino alla pubblicazione della versione `3.0.0`, le sue rotte, i suoi parametri e la forma delle sue risposte possono cambiare o scomparire senza preavviso, e il server MCP evolve con essa. Per un'integrazione destinata a durare, utilizzare l'API v2 documentata da questo sito.
+Fino alla pubblicazione della versione `3.0.0`, le sue rotte, i suoi parametri e la forma delle sue risposte possono cambiare o scomparire senza preavviso, e il server MCP evolve con essa. Per un'integrazione destinata a durare, utilizzare l'API v2 documentata da questo sito.
 
 Documentazione dell'API v3: [api.openagenda.com/v3](https://api.openagenda.com/v3)<br /><!-- -->Contratto OpenAPI dell'API v3: [openapi.yaml](https://api.openagenda.com/v3/openapi.yaml)
 

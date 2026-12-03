@@ -11,10 +11,6 @@ Le chiavi si creano dalla [sezione API](https://openagenda.com/settings/apiKey) 
 | **Pubblica** | `oa_pk_` | Ciò che vede un visitatore non connesso: gli eventi **pubblicati** delle agende pubbliche                                                                       | Può comparire in una pagina web                    |
 | **Segreta**  | `oa_sk_` | Ciò che si vede una volta connessi, in base al proprio ruolo in ciascuna agenda (eventi da controllare, rifiutati, campi riservati). Permette anche di scrivere | **Solo lato server**, mai nel codice di una pagina |
 
-Una chiave pubblica non rappresenta il suo titolare
-
-Anche se si amministra un'agenda, una chiave pubblica la legge come un visitatore anonimo. Per leggere eventi non pubblicati, utilizzare una chiave segreta.
-
 La procedura di autenticazione cambia a seconda che si desideri leggere o modificare dei contenuti. La procedura prevista per le modifiche funziona anche per le letture.
 
 ## Sola consultazione[​](#sola-consultazione "Link diretto a Sola consultazione")

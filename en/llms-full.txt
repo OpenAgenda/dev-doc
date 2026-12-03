@@ -451,7 +451,7 @@ The same server also runs on your own machine with the [`@openagenda/mcp`](https
 
 The v3 API is not stable yet
 
-The v3 API is a draft. Until version `3.0.0` is released, its paths, parameters and response shapes may change or be removed without notice, and the MCP server changes with them. For an integration that must keep working, use the v2 API this site documents.
+Until version `3.0.0` is released, its paths, parameters and response shapes may change or be removed without notice, and the MCP server changes with them. For an integration that must keep working, use the v2 API this site documents.
 
 v3 API documentation: [api.openagenda.com/v3](https://api.openagenda.com/v3)<br /><!-- -->v3 API OpenAPI contract: [openapi.yaml](https://api.openagenda.com/v3/openapi.yaml)
 
@@ -488,10 +488,6 @@ Keys are created from [the API section](https://openagenda.com/settings/apiKey) 
 | ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | **Public** | `oa_pk_` | What a signed-out visitor sees: the **published** events of public agendas                                                               | Can be placed in a web page                  |
 | **Secret** | `oa_sk_` | What you see when signed in, according to your role on each agenda (events to review, refused events, restricted fields). Can also write | **Server side only**, never in a page's code |
-
-A public key does not act as you
-
-Even if you administer an agenda, a public key reads it as an anonymous visitor. To read unpublished events, use a secret key.
 
 The authentication procedure differs depending on whether you want to read or edit content. The procedure for editing will also work for reading.
 

@@ -11,10 +11,6 @@ Les clés se créent depuis [la section API](https://openagenda.com/settings/api
 | **Publique** | `oa_pk_` | Ce que voit un visiteur non connecté : les événements **publiés** des agendas publics                                                             | Peut figurer dans une page web                              |
 | **Secrète**  | `oa_sk_` | Ce que vous voyez une fois connecté, selon votre rôle sur chaque agenda (événements à contrôler, refusés, champs réservés). Permet aussi d'écrire | **Côté serveur uniquement**, jamais dans le code d'une page |
 
-Une clé publique ne vous représente pas
-
-Même si vous administrez un agenda, une clé publique le lit comme un visiteur anonyme. Pour lire des événements non publiés, utilisez une clé secrète.
-
 La procédure d'authentification diffère selon si vous souhaitez lire ou éditer des contenus. La procédure pour les éditions fonctionnera pour les lectures.
 
 ## Consultation seule[​](#consultation-seule "Lien direct vers Consultation seule")

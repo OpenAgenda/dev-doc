@@ -20,7 +20,7 @@ The same server also runs on your own machine with the [`@openagenda/mcp`](https
 
 The v3 API is not stable yet
 
-The v3 API is a draft. Until version `3.0.0` is released, its paths, parameters and response shapes may change or be removed without notice, and the MCP server changes with them. For an integration that must keep working, use the v2 API this site documents.
+Until version `3.0.0` is released, its paths, parameters and response shapes may change or be removed without notice, and the MCP server changes with them. For an integration that must keep working, use the v2 API this site documents.
 
 v3 API documentation: [api.openagenda.com/v3](https://api.openagenda.com/v3)<br /><!-- -->v3 API OpenAPI contract: [openapi.yaml](https://api.openagenda.com/v3/openapi.yaml)
 

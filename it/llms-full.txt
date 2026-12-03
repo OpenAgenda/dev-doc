@@ -589,7 +589,7 @@ Lo stesso server può essere avviato anche sulla propria macchina con il pacchet
 
 L'API v3 non è stabilizzata
 
-L'API v3 è allo stato di bozza. Fino alla pubblicazione della versione `3.0.0`, le sue rotte, i suoi parametri e la forma delle sue risposte possono cambiare o scomparire senza preavviso, e il server MCP evolve con essa. Per un'integrazione destinata a durare, utilizzare l'API v2 documentata da questo sito.
+Fino alla pubblicazione della versione `3.0.0`, le sue rotte, i suoi parametri e la forma delle sue risposte possono cambiare o scomparire senza preavviso, e il server MCP evolve con essa. Per un'integrazione destinata a durare, utilizzare l'API v2 documentata da questo sito.
 
 Documentazione dell'API v3: [api.openagenda.com/v3](https://api.openagenda.com/v3)<br /><!-- -->Contratto OpenAPI dell'API v3: [openapi.yaml](https://api.openagenda.com/v3/openapi.yaml)
 
@@ -626,10 +626,6 @@ Le chiavi si creano dalla [sezione API](https://openagenda.com/settings/apiKey) 
 | ------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | **Pubblica** | `oa_pk_` | Ciò che vede un visitatore non connesso: gli eventi **pubblicati** delle agende pubbliche                                                                       | Può comparire in una pagina web                    |
 | **Segreta**  | `oa_sk_` | Ciò che si vede una volta connessi, in base al proprio ruolo in ciascuna agenda (eventi da controllare, rifiutati, campi riservati). Permette anche di scrivere | **Solo lato server**, mai nel codice di una pagina |
-
-Una chiave pubblica non rappresenta il suo titolare
-
-Anche se si amministra un'agenda, una chiave pubblica la legge come un visitatore anonimo. Per leggere eventi non pubblicati, utilizzare una chiave segreta.
 
 La procedura di autenticazione cambia a seconda che si desideri leggere o modificare dei contenuti. La procedura prevista per le modifiche funziona anche per le letture.
 
