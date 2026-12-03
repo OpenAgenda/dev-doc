@@ -188,6 +188,23 @@ Dimensions are specified for each variant along with the route where they can be
 
 An image can be provided by `URL` or by file during an update or creation operation. It must be publicly available to be loaded into the event. Once loaded, it will be converted and resized to be offered according to the criteria detailed in the previous section.
 
+Constraints:
+
+* **Formats**: common image formats are accepted (JPEG, PNG, WebP, GIF…). The image is always converted to `jpeg`.
+* **Weight**: an image provided by `URL` must not exceed 20 MB.
+* **Dimensions**: no minimum. An image over 64 megapixels is downscaled before being stored.
+* **By file**: the request must be `multipart/form-data`, see [this example](https://developers.openagenda.com/en/en/evenements/creation.md#event-with-image-provided-by-file).
+
+A refused image gives a `400` response whose `errors` list targets the `image` field, with one of the following codes:
+
+| Code                 | Meaning                                              |
+| -------------------- | ---------------------------------------------------- |
+| `url.invalid`        | The provided URL is malformed                        |
+| `image.unreachable`  | The image could not be fetched from the provided URL |
+| `size.tooLarge`      | The image exceeds 20 MB                              |
+| `format.unknown`     | The file is not a readable image                     |
+| `size.tooManyPixels` | The image is still too large once downscaled         |
+
 ###### Example[​](#example-5 "Direct link to Example")
 
 ```

@@ -14,7 +14,8 @@ This route allows creating an event **in the context of an agenda**. This means 
 * A write [authentication](https://developers.openagenda.com/en/en/authentification.md) via access token is required
 * A `lang` parameter can be specified in the header (`lang:fr`) to simplify formatting for monolingual events
 * For [in-person/on-site](https://developers.openagenda.com/en/en/evenements/structure.md#attendance-mode) events, they must be linked to a location by its identifier. This identifier must be known at the time of event creation.
-* The data defining the event must be placed under a `data` key in the request body.
+* With `application/json`, the data defining the event goes directly in the request body; it is detailed [here](https://developers.openagenda.com/en/en/evenements/structure.md). Wrapping it in a `data` key is also accepted: both forms are equivalent.
+* If an image is uploaded as a file with the event, the `Content-Type` must be `multipart/form-data`. The event data is then JSON-encoded and placed under a `data` key, the image being a file placed under the `image` key.
 
 ### Examples[​](#examples "Direct link to Examples")
 
@@ -25,25 +26,18 @@ At minimum, an event must have the following information defined: a title, a sho
 ##### node.js[​](#nodejs "Direct link to node.js")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
     'lang': 'fr',
   },
-  data: {
+  body: JSON.stringify({
     title: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
     description: 'De Nicolas Vanier - 2019 / 1h53 - Avec Louis Vazquez, Jean-Paul Rouve, Mélanie Doutey',
     locationUid: getLocationUID(),
@@ -51,8 +45,10 @@ const {
       begin: '2025-08-06T21:30:00.000+0200',
       end: '2025-08-06T23:30:00.000+0200'
     }],
-  }
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### A multilingual event[​](#a-multilingual-event "Direct link to A multilingual event")
@@ -64,18 +60,13 @@ The `title`, `description`, `longDescription`, `keywords` and `conditions` field
 ```
 ...
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
   },
-  data: {
+  body: JSON.stringify({
     title: {
       fr: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
       en: 'A summer at the movies, open-air cinema - Give me wings',
@@ -89,8 +80,10 @@ const {
       en: ['movies', 'projection'],
     },
     ...
-  },
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### An event with additional fields[​](#an-event-with-additional-fields "Direct link to An event with additional fields")
@@ -134,40 +127,34 @@ The created event must be associated with the `Culture` theme:
 ```
 ...
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
   },
-  data: {
+  body: JSON.stringify({
     title: {
       fr: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
     },
     ...,
     thematique: [61],
-  },
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### Event with image provided by file[​](#event-with-image-provided-by-file "Direct link to Event with image provided by file")
 
-##### node.js & axios[​](#nodejs--axios "Direct link to node.js & axios")
+##### node.js[​](#nodejs-2 "Direct link to node.js")
 
 ```
-import FormData from 'form-data';
-import fs from 'fs';
-import path from 'path';
-import axios from 'axios';
+import { readFile } from 'node:fs/promises';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
-const imageStream = fs.createReadStream(path.resolve('./image.png'));
+const image = new Blob([await readFile('./image.png')], { type: 'image/png' });
 
 const form = new FormData();
 
@@ -180,17 +167,15 @@ form.append('data', JSON.stringify({
     begin: '2025-08-30T10:00:00+0200',
     end: '2025-08-30T11:00:00+0200',
   }]
-));
-form.append('image', imageStream);
+}));
+form.append('image', image, 'image.png');
 
-await axios({
+await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
   method: 'POST',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
   headers: {
-    ...form.getHeaders(),
     'access-token': await getAccessToken(),
   },
-  data: form,
+  body: form,
 });
 ```
 

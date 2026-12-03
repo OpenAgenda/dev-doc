@@ -22,42 +22,38 @@ Le `PATCH` permet de cibler les données à modifier.
 #### node.js[​](#nodejs "Lien direct vers node.js")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const { data: { location: patchedLocation } } = await axios({
-  method: 'patch',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`, {
+  method: 'PATCH',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Maison des associations',
-  },
+  }),
 });
+
+const { location: patchedLocation } = await response.json();
 ```
 
 ### Mise à jour complète[​](#mise-à-jour-complète "Lien direct vers Mise à jour complète")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const { data: { location: updatedLocation } } = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Site Gallo-Romain de la Croix-Guillaume',
     address: 'Saint-Quirin, 57560 Saint-Quirin, France',
     countryCode: 'FR',
@@ -89,8 +85,10 @@ const { data: { location: updatedLocation } } = await axios({
       es: 'Situado a pocos kilómetros al este del pueblo, en el bosque de Saint-Quirin, el sitio es accesible en coche (10 minutos a pie), o a pie (3/4 hora de St-Quirin). A pie, desde el ayuntamiento, hacia el plan de agua, siga la señalización "anillo amarillo" (circular de 7 rosas) hasta el cruce de la "Croix Guillaume", luego el GR5 a 200 metros. En coche, dirección Lettenbach, Abreschviller. En el paso de "Deux-Croix", tomar la carretera de los "4 caminos". Aparcar en la entrada del camino de "Croix Guillaume" y seguir el letrero "anillo amarillo" hasta el cruce de la Croix Guillaume" y luego el GR5 a 200 metros. El sitio está marcado.'
     },
     state: 1
-  },
+  }),
 });
+
+const { location: updatedLocation } = await response.json();
 ```
 
 ## Édition par un identifiant externe à OpenAgenda[​](#édition-par-un-identifiant-externe-à-openagenda "Lien direct vers Édition par un identifiant externe à OpenAgenda")

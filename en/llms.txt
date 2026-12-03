@@ -30,6 +30,7 @@
 - [Reading locations](https://developers.openagenda.com/en/lieux/lecture.md): List or view a location of an agenda
 - [Structure of a location](https://developers.openagenda.com/en/lieux/structure.md): Details on the fields that make up a location
 - [Deleting a location](https://developers.openagenda.com/en/lieux/suppression.md): Permanently delete a location from an agenda
+- [Limits and error codes](https://developers.openagenda.com/en/limites-et-erreurs.md): API write and read limits, request size and the error codes returned
 - [Agenda Members](https://developers.openagenda.com/en/membres.md): List
 - [Plugins & integrations](https://developers.openagenda.com/en/plugins.md): Integrate your OpenAgenda on your website
 - [Node.js Portal](https://developers.openagenda.com/en/plugins/agenda-portal.md): A node.js library that allows you to deploy a white-label event portal. It is available on npm and on github.

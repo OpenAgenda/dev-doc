@@ -15,7 +15,8 @@ Cette route permet la mise à jour d'un événement **dans le contexte d'un agen
 * Un paramètre `lang` peut être précisé en entête (`lang:fr`) pour simplifier le formatage d'événements monolingues
 * La réponse contient le détail de l'événement mis à jour sous une clé `event`
 * La méthode `POST` est à utiliser pour les mises à jour complètes, `PATCH` pour les mises à jour partielles
-* Les données définissant l'événement doivent être placées sous une clé `data` en corps de requête.
+* En `application/json`, les données définissant l'événement sont à placer directement dans le corps de requête, elles sont détaillées [ici](https://developers.openagenda.com/evenements/structure.md). Les envelopper dans une clé `data` est également accepté, les deux formes sont équivalentes.
+* Si une image est chargée par fichier avec l'événement, le `Content-Type` doit être de type `multipart/form-data`, auquel cas les données de l'événement sont à encoder en JSON et à placer sous une clé `data`, l'image étant un fichier placé sous la clé `image`.
 
 ## Mise à jour par identifiant externe[​](#mise-à-jour-par-identifiant-externe "Lien direct vers Mise à jour par identifiant externe")
 

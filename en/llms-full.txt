@@ -30,6 +30,7 @@
 - [Reading locations](https://developers.openagenda.com/en/lieux/lecture.md): List or view a location of an agenda
 - [Structure of a location](https://developers.openagenda.com/en/lieux/structure.md): Details on the fields that make up a location
 - [Deleting a location](https://developers.openagenda.com/en/lieux/suppression.md): Permanently delete a location from an agenda
+- [Limits and error codes](https://developers.openagenda.com/en/limites-et-erreurs.md): API write and read limits, request size and the error codes returned
 - [Agenda Members](https://developers.openagenda.com/en/membres.md): List
 - [Plugins & integrations](https://developers.openagenda.com/en/plugins.md): Integrate your OpenAgenda on your website
 - [Node.js Portal](https://developers.openagenda.com/en/plugins/agenda-portal.md): A node.js library that allows you to deploy a white-label event portal. It is available on npm and on github.
@@ -448,6 +449,10 @@ Other clients and how the server works are described on [mcp.openagenda.com](htt
 
 The same server also runs on your own machine with the [`@openagenda/mcp`](https://www.npmjs.com/package/@openagenda/mcp) package: it then acts with the rights of the API key you give it.
 
+The v3 API is not stable yet
+
+The v3 API is a draft. Until version `3.0.0` is released, its paths, parameters and response shapes may change or be removed without notice, and the MCP server changes with them. For an integration that must keep working, use the v2 API this site documents.
+
 v3 API documentation: [api.openagenda.com/v3](https://api.openagenda.com/v3)<br /><!-- -->v3 API OpenAPI contract: [openapi.yaml](https://api.openagenda.com/v3/openapi.yaml)
 
 ## Claude Code plugin[​](#claude-code-plugin "Direct link to Claude Code plugin")
@@ -557,6 +562,8 @@ const {
 
 Once you have the token, it should be passed as a request header under an `access-token` key as long as it has not expired. Once expired, a new token must be generated.
 
+A token is valid for **one hour**. The `expires_in` value of the response gives its remaining lifetime in seconds. A request made with an expired token receives a `403` code, see [Limits and error codes](https://developers.openagenda.com/en/en/limites-et-erreurs.md#expired-token).
+
 ##### bash[​](#bash-1 "Direct link to bash")
 
 ```
@@ -615,7 +622,8 @@ This route allows creating an event **in the context of an agenda**. This means 
 * A write [authentication](https://developers.openagenda.com/en/en/authentification.md) via access token is required
 * A `lang` parameter can be specified in the header (`lang:fr`) to simplify formatting for monolingual events
 * For [in-person/on-site](https://developers.openagenda.com/en/en/evenements/structure.md#attendance-mode) events, they must be linked to a location by its identifier. This identifier must be known at the time of event creation.
-* The data defining the event must be placed under a `data` key in the request body.
+* With `application/json`, the data defining the event goes directly in the request body; it is detailed [here](https://developers.openagenda.com/en/en/evenements/structure.md). Wrapping it in a `data` key is also accepted: both forms are equivalent.
+* If an image is uploaded as a file with the event, the `Content-Type` must be `multipart/form-data`. The event data is then JSON-encoded and placed under a `data` key, the image being a file placed under the `image` key.
 
 ### Examples[​](#examples "Direct link to Examples")
 
@@ -626,25 +634,18 @@ At minimum, an event must have the following information defined: a title, a sho
 ##### node.js[​](#nodejs "Direct link to node.js")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
     'lang': 'fr',
   },
-  data: {
+  body: JSON.stringify({
     title: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
     description: 'De Nicolas Vanier - 2019 / 1h53 - Avec Louis Vazquez, Jean-Paul Rouve, Mélanie Doutey',
     locationUid: getLocationUID(),
@@ -652,8 +653,10 @@ const {
       begin: '2025-08-06T21:30:00.000+0200',
       end: '2025-08-06T23:30:00.000+0200'
     }],
-  }
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### A multilingual event[​](#a-multilingual-event "Direct link to A multilingual event")
@@ -665,18 +668,13 @@ The `title`, `description`, `longDescription`, `keywords` and `conditions` field
 ```
 ...
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
   },
-  data: {
+  body: JSON.stringify({
     title: {
       fr: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
       en: 'A summer at the movies, open-air cinema - Give me wings',
@@ -690,8 +688,10 @@ const {
       en: ['movies', 'projection'],
     },
     ...
-  },
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### An event with additional fields[​](#an-event-with-additional-fields "Direct link to An event with additional fields")
@@ -735,40 +735,34 @@ The created event must be associated with the `Culture` theme:
 ```
 ...
 
-const {
-  data: {
-    event: createdEvent,
-  },
-} = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json',
   },
-  data: {
+  body: JSON.stringify({
     title: {
       fr: 'Un été au ciné, cinéma en plein air - Donne moi des ailes',
     },
     ...,
     thematique: [61],
-  },
+  }),
 });
+
+const { event: createdEvent } = await response.json();
 ```
 
 #### Event with image provided by file[​](#event-with-image-provided-by-file "Direct link to Event with image provided by file")
 
-##### node.js & axios[​](#nodejs--axios "Direct link to node.js & axios")
+##### node.js[​](#nodejs-2 "Direct link to node.js")
 
 ```
-import FormData from 'form-data';
-import fs from 'fs';
-import path from 'path';
-import axios from 'axios';
+import { readFile } from 'node:fs/promises';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
-const imageStream = fs.createReadStream(path.resolve('./image.png'));
+const image = new Blob([await readFile('./image.png')], { type: 'image/png' });
 
 const form = new FormData();
 
@@ -781,17 +775,15 @@ form.append('data', JSON.stringify({
     begin: '2025-08-30T10:00:00+0200',
     end: '2025-08-30T11:00:00+0200',
   }]
-));
-form.append('image', imageStream);
+}));
+form.append('image', image, 'image.png');
 
-await axios({
+await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`, {
   method: 'POST',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/events`,
   headers: {
-    ...form.getHeaders(),
     'access-token': await getAccessToken(),
   },
-  data: form,
+  body: form,
 });
 ```
 
@@ -830,7 +822,8 @@ This route allows updating an event **in the context of an agenda**. This means 
 * A `lang` parameter can be specified in the header (`lang:fr`) to simplify formatting for monolingual events
 * The response contains the details of the updated event under an `event` key
 * The `POST` method should be used for full updates, `PATCH` for partial updates
-* The data defining the event must be placed under a `data` key in the request body.
+* With `application/json`, the data defining the event goes directly in the request body; it is detailed [here](https://developers.openagenda.com/en/en/evenements/structure.md). Wrapping it in a `data` key is also accepted: both forms are equivalent.
+* If an image is uploaded as a file with the event, the `Content-Type` must be `multipart/form-data`. The event data is then JSON-encoded and placed under a `data` key, the image being a file placed under the `image` key.
 
 ## Update by external identifier[​](#update-by-external-identifier "Direct link to Update by external identifier")
 
@@ -1487,6 +1480,10 @@ A script synchronizing an agenda's programming with a third-party database at re
 
 ... and in this example, we are only interested in French texts.
 
+Before going to production
+
+Once the synchronisation works, use `includeFields` (short form `if`) to list only the fields you need. Responses are lighter and faster, and the volume read counted in [the read limits](https://developers.openagenda.com/en/en/limites-et-erreurs.md#read-limits) drops accordingly.
+
 ```
 GET /v2/agendas/{agendaUID}/events?updatedAt[gte]=2025-07-11T13:49:58.000Z&removed=null&monolingual=fr
 ```
@@ -1760,6 +1757,23 @@ Dimensions are specified for each variant along with the route where they can be
 ##### On write[​](#on-write "Direct link to On write")
 
 An image can be provided by `URL` or by file during an update or creation operation. It must be publicly available to be loaded into the event. Once loaded, it will be converted and resized to be offered according to the criteria detailed in the previous section.
+
+Constraints:
+
+* **Formats**: common image formats are accepted (JPEG, PNG, WebP, GIF…). The image is always converted to `jpeg`.
+* **Weight**: an image provided by `URL` must not exceed 20 MB.
+* **Dimensions**: no minimum. An image over 64 megapixels is downscaled before being stored.
+* **By file**: the request must be `multipart/form-data`, see [this example](https://developers.openagenda.com/en/en/evenements/creation.md#event-with-image-provided-by-file).
+
+A refused image gives a `400` response whose `errors` list targets the `image` field, with one of the following codes:
+
+| Code                 | Meaning                                              |
+| -------------------- | ---------------------------------------------------- |
+| `url.invalid`        | The provided URL is malformed                        |
+| `image.unreachable`  | The image could not be fetched from the provided URL |
+| `size.tooLarge`      | The image exceeds 20 MB                              |
+| `format.unknown`     | The file is not a readable image                     |
+| `size.tooManyPixels` | The image is still too large once downscaled         |
 
 ###### Example[​](#example-5 "Direct link to Example")
 
@@ -2818,16 +2832,11 @@ POST /v2/agendas/{agendaUID}/locations
 Example with `POST` using `multipart/form-data` encoding where an image is uploaded with the location:
 
 ```
-import FormData from 'form-data';
-import axios from 'axios';
 import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
 const form = new FormData();
-const imageURL = getImageURL();
-const accessToken = getAccessToken();
-const agendaUID = getAgendaUID();
 
 form.append('data', JSON.stringify({
   name: 'Théâtre Beaulieu',
@@ -2836,23 +2845,19 @@ form.append('data', JSON.stringify({
   imageCredits: `Le nom de l'auteur`,
 }));
 
-const { data: imageStream } = await axios({
-  method: 'get',
-  url: getURLEncoded(imageURL)  ,
-  responseType: 'stream',
-});
+const imageResponse = await fetch(getImageURL());
 
-form.append('image', imageStream);
+form.append('image', await imageResponse.blob(), 'image.jpg');
 
-const { data: { location: createdLocation } } = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${agendaUID}/locations`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations`, {
+  method: 'POST',
   headers: {
-    ...form.getHeaders(),
-    'access-token': accessToken,
+    'access-token': getAccessToken(),
   },
-  data: form,
+  body: form,
 });
+
+const { location: createdLocation } = await response.json();
 ```
 
 ### Creation without image[​](#creation-without-image "Direct link to Creation without image")
@@ -2862,25 +2867,24 @@ const { data: { location: createdLocation } } = await axios({
 Example with `POST` using `application/json` encoding:
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
-const { data: { location: createdLocation } } = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Théâtre Beaulieu',
     address: '9 bis Bd François Blancho, 44200 Nantes',
     countryCode: 'FR',
     imageCredits: `Le nom de l'auteur`,
-  },
+  }),
 });
+
+const { location: createdLocation } = await response.json();
 ```
 
 ## Creation using an external identifier[​](#creation-using-an-external-identifier "Direct link to Creation using an external identifier")
@@ -2901,26 +2905,25 @@ PUT /v2/agendas/{agendaUID}/locations/ext/{key}/{value}
 #### node.js[​](#nodejs-2 "Direct link to node.js")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getInfoNantesID from './getInfoNantesID.js';
 
-const { data: { location: createdLocation } } = await axios({
-  method: 'put',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/ext/infonantes/${getInfoNantesID()}`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/ext/infonantes/${getInfoNantesID()}`, {
+  method: 'PUT',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Théâtre Beaulieu',
     address: '9 bis Bd François Blancho, 44200 Nantes',
     countryCode: 'FR',
     imageCredits: `Le nom de l'auteur`,
-  },
+  }),
 });
+
+const { location: createdLocation } = await response.json();
 ```
 
 
@@ -2950,42 +2953,38 @@ const { data: { location: createdLocation } } = await axios({
 #### node.js[​](#nodejs "Direct link to node.js")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const { data: { location: patchedLocation } } = await axios({
-  method: 'patch',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`, {
+  method: 'PATCH',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Maison des associations',
-  },
+  }),
 });
+
+const { location: patchedLocation } = await response.json();
 ```
 
 ### Full update[​](#full-update "Direct link to Full update")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getLocationUID from './getLocationUID.js';
 
-const { data: { location: updatedLocation } } = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/${getLocationUID()}`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Site Gallo-Romain de la Croix-Guillaume',
     address: 'Saint-Quirin, 57560 Saint-Quirin, France',
     countryCode: 'FR',
@@ -3010,15 +3009,17 @@ const { data: { location: updatedLocation } } = await axios({
     phone: '0378959056',
     links: [],
     access: {
-      fr: 'Situé à quelques kilomètres à l\'est du village, dans la forêt domaniale de Saint-Quirin, le site est accessible en voiture (10 mn de marche), ou bien à pied (3/4 d\'heure de St-Quirin). A pied, au départ de la mairie, en direction du plan d\'eau, suivre le balisage "anneau jaune" (circulaire des 7 roses) jusqu'au carrefour de la "Croix Guillaume", puis le GR5 sur 200m. En voiture, direction Lettenbach, Abreschviller. Au col de "Deux-Croix", prendre la route des "4 chemins". Se garer à l\'entrée du chemin de la "Croix Guillaume" et suivre le balisage "anneau jaune" jusqu\'au carrefour de la Croix Guillaume" puis le GR5 sur 200m. Le site est fléché.',
+      fr: 'Situé à quelques kilomètres à l\'est du village, dans la forêt domaniale de Saint-Quirin, le site est accessible en voiture (10 mn de marche), ou bien à pied (3/4 d\'heure de St-Quirin). A pied, au départ de la mairie, en direction du plan d\'eau, suivre le balisage "anneau jaune" (circulaire des 7 roses) jusqu\'au carrefour de la "Croix Guillaume", puis le GR5 sur 200m. En voiture, direction Lettenbach, Abreschviller. Au col de "Deux-Croix", prendre la route des "4 chemins". Se garer à l\'entrée du chemin de la "Croix Guillaume" et suivre le balisage "anneau jaune" jusqu\'au carrefour de la Croix Guillaume" puis le GR5 sur 200m. Le site est fléché.',
       en: 'Located a few kilometers east of the village, in the forest of Saint-Quirin, the site is accessible by car (10 minutes walk), or on foot (3/4 hour from St-Quirin). On foot, starting from the town hall, in the direction of the lake, follow the "yellow ring" (circular with 7 roses) until the crossroads of the "Croix Guillaume", then the GR5 for 200m. By car, direction Lettenbach, Abreschviller. At the "Deux-Croix" pass, take the "4 paths" road. Park at the entrance of the path "Croix Guillaume" and follow the signs "yellow ring" until the crossroads of Croix Guillaume" then the GR5 on 200m. The site is signposted.',
       it: 'Situato a pochi chilometri a est del villaggio, nella foresta demaniale di Saint-Quirin, il sito è accessibile in auto (10 minuti a piedi) o a piedi (3/4 ora da St-Quirin). A piedi, dal municipio, in direzione del lago, seguire il cartello "anello giallo" (circolare delle 7 rose) fino all\'incrocio della "Croix Guillaume", poi il GR5 su 200m. In auto, direzione Lettenbach, Abreschviller. Al passo di "Deux-Croix", prendere la strada dei "4 sentieri". Parcheggiare all\'ingresso del percorso "Croix Guillaume" e seguire la segnaletica "anello giallo" fino al bivio della Croix Guillaume" poi il GR5 a 200m. Il sito è puntato.',
       de: 'Das Hotel liegt ein paar Kilometer östlich des Dorfes, im Wald von Saint-Quirin, der Standort ist mit dem Auto (10 Minuten zu Fuß) oder zu Fuß (3/4 Stunde von St-Quirin). Zu Fuß, vom Rathaus in Richtung Gewässer, folgen Sie der Beschilderung "gelber Ring" (Kreis von 7 Rosen) bis zur Kreuzung des "Croix Guillaume", dann GR5 auf 200m. Mit dem Auto in Richtung Lettenbach, Abreschviller. Am Col de "Deux-Croix" die Route der "4 Wege" nehmen. Parken am Eingang des Weges "Croix Guillaume" und folgen der Beschilderung "gelber Ring" bis zur Kreuzung von Croix Guillaume", dann GR5 auf 200m. Die Website ist markiert.',
       es: 'Situado a pocos kilómetros al este del pueblo, en el bosque de Saint-Quirin, el sitio es accesible en coche (10 minutos a pie), o a pie (3/4 hora de St-Quirin). A pie, desde el ayuntamiento, hacia el plan de agua, siga la señalización "anillo amarillo" (circular de 7 rosas) hasta el cruce de la "Croix Guillaume", luego el GR5 a 200 metros. En coche, dirección Lettenbach, Abreschviller. En el paso de "Deux-Croix", tomar la carretera de los "4 caminos". Aparcar en la entrada del camino de "Croix Guillaume" y seguir el letrero "anillo amarillo" hasta el cruce de la Croix Guillaume" y luego el GR5 a 200 metros. El sitio está marcado.'
     },
     state: 1
-  },
+  }),
 });
+
+const { location: updatedLocation } = await response.json();
 ```
 
 ## Editing using an external identifier[​](#editing-using-an-external-identifier "Direct link to Editing using an external identifier")
@@ -3191,6 +3192,117 @@ DELETE /v2/agendas/{agendaUID}/locations/ext/{key}/{value}
 ```
 
 Go [here](https://developers.openagenda.com/en/en/lieux/structure.md#external-identifiers) to learn more about external identifiers.
+
+
+---
+
+# Limits and error codes
+
+## Write limits[​](#write-limits "Direct link to Write limits")
+
+Writes (creations, updates and deletions) are counted **per account**, across all of its keys and access tokens.
+
+| Account                         | Limit                                        |
+| ------------------------------- | -------------------------------------------- |
+| Account validated by OpenAgenda | 3000 writes per minute                       |
+| Account not validated yet       | 10 writes per minute and 100 writes per hour |
+
+An account that has just created its first secret key is not validated yet. To have your account validated or a limit raised, write to <support@openagenda.com> describing your use and the volume you expect.
+
+A write beyond the limit is not processed. The API answers with code `429` and a `Retry-After` header giving the number of seconds to wait before retrying:
+
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 43
+
+{
+  "message": "too many writes: an account OpenAgenda has not validated writes at most 10 times a minute and 100 times an hour; contact support@openagenda.com to raise the limit"
+}
+```
+
+A refused request is not counted: waiting for the given delay is enough to resume.
+
+## Read limits[​](#read-limits "Direct link to Read limits")
+
+Reads are counted **per account**, across all of its keys and access tokens, and are subject to two limits:
+
+| Limit       | Value                 |
+| ----------- | --------------------- |
+| Calls       | 1000 calls per minute |
+| Volume read | 500 MB per day        |
+
+The volume read is the cumulative size of the responses to your event listings and searches. A response of 300 full events weighs far more than a response of 10 identifiers: that weight is what is counted, not the number of events. As a guide, a full event weighs about 6 KB, which is in the order of 80,000 full events per day.
+
+An account that goes beyond one of these limits may have its requests refused with code `429`.
+
+These limits are an invitation to read only the data that is useful to you. A well-tuned integration stays far below them.
+
+Optimising a synchronisation
+
+* **Choose your fields before going to production.** During development, `detailed=1` lets you discover all the data of an event. Once the synchronisation is ready to move to production, replace it with `includeFields` (short form `if`) listing only the fields you use. It is the most direct way to reduce the volume read. Example: `?if[]=uid&if[]=title&if[]=timings&if[]=location.name`
+* **Fetch only what changed.** After a first full read, limit each run to the events modified since the previous one with `updatedAt[gte]`, and add `removed=null` to also receive deletions. See [Synchronize an event database](https://developers.openagenda.com/en/en/evenements/lecture.md#synchronize-an-event-database).
+* **Request a single language** with `monolingual` if you only display one.
+* **Adjust the frequency.** A programme rarely changes from one minute to the next: one run per hour, or a few per day, is enough for most uses.
+* **Cache on your side** rather than calling the API on every page view.
+
+If your use requires more, write to <support@openagenda.com> describing your use and the volume you expect.
+
+## Request size[​](#request-size "Direct link to Request size")
+
+* An `application/json` request body is limited to 100 KB. Beyond that, the API answers `400` with the message `request body is too large`.
+* Image constraints are detailed in [the event structure](https://developers.openagenda.com/en/en/evenements/structure.md#image).
+
+## Access token lifetime[​](#access-token-lifetime "Direct link to Access token lifetime")
+
+An access token is valid for one hour. See [Authentication](https://developers.openagenda.com/en/en/authentification.md#using-the-token).
+
+## Error codes[​](#error-codes "Direct link to Error codes")
+
+Error responses are in JSON.
+
+| Code  | Meaning                                                                                                | Response body                                                       |
+| ----- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `400` | Invalid data or unreadable request body                                                                | `errors`: the list of fields in error (see below), or `message`     |
+| `401` | Invalid secret key when requesting a token, or missing authentication                                  | `message`                                                           |
+| `403` | Missing, invalid or expired access token, unknown key, or insufficient rights on the agenda            | `error` or `message`                                                |
+| `404` | Agenda, event, location or route not found                                                             | `error` or `message`                                                |
+| `409` | Operation in conflict with the current state, for example removing the last administrator of an agenda | `message`                                                           |
+| `429` | [Write limit](#write-limits) or [read limit](#read-limits) reached                                     | `message`, with the `Retry-After` header                            |
+| `500` | Server-side error                                                                                      | `message`. If the error persists, write to <support@openagenda.com> |
+
+### Validation errors[​](#validation-errors "Direct link to Validation errors")
+
+When an event or a location is refused on creation or update, the `400` response details each field in error:
+
+```
+{
+  "errors": [
+    {
+      "field": "title",
+      "code": "required",
+      "message": "a string is required",
+      "lang": "fr",
+      "step": "validation"
+    }
+  ]
+}
+```
+
+* `field`: the field concerned
+* `code`: the error code, stable, to use in your processing
+* `message`: an explanation in English, meant for the developer
+
+### Expired token[​](#expired-token "Direct link to Expired token")
+
+A write made with an expired token receives a `403` code:
+
+```
+{
+  "error": "access token is expired"
+}
+```
+
+Simply [request a new token](https://developers.openagenda.com/en/en/authentification.md#obtaining-the-access-token) and replay the request.
 
 
 ---

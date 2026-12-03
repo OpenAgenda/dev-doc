@@ -22,16 +22,11 @@ POST /v2/agendas/{agendaUID}/locations
 Example with `POST` using `multipart/form-data` encoding where an image is uploaded with the location:
 
 ```
-import FormData from 'form-data';
-import axios from 'axios';
 import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
 const form = new FormData();
-const imageURL = getImageURL();
-const accessToken = getAccessToken();
-const agendaUID = getAgendaUID();
 
 form.append('data', JSON.stringify({
   name: 'Théâtre Beaulieu',
@@ -40,23 +35,19 @@ form.append('data', JSON.stringify({
   imageCredits: `Le nom de l'auteur`,
 }));
 
-const { data: imageStream } = await axios({
-  method: 'get',
-  url: getURLEncoded(imageURL)  ,
-  responseType: 'stream',
-});
+const imageResponse = await fetch(getImageURL());
 
-form.append('image', imageStream);
+form.append('image', await imageResponse.blob(), 'image.jpg');
 
-const { data: { location: createdLocation } } = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${agendaUID}/locations`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations`, {
+  method: 'POST',
   headers: {
-    ...form.getHeaders(),
-    'access-token': accessToken,
+    'access-token': getAccessToken(),
   },
-  data: form,
+  body: form,
 });
+
+const { location: createdLocation } = await response.json();
 ```
 
 ### Creation without image[​](#creation-without-image "Direct link to Creation without image")
@@ -66,25 +57,24 @@ const { data: { location: createdLocation } } = await axios({
 Example with `POST` using `application/json` encoding:
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 
-const { data: { location: createdLocation } } = await axios({
-  method: 'post',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations`, {
+  method: 'POST',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Théâtre Beaulieu',
     address: '9 bis Bd François Blancho, 44200 Nantes',
     countryCode: 'FR',
     imageCredits: `Le nom de l'auteur`,
-  },
+  }),
 });
+
+const { location: createdLocation } = await response.json();
 ```
 
 ## Creation using an external identifier[​](#creation-using-an-external-identifier "Direct link to Creation using an external identifier")
@@ -105,24 +95,23 @@ PUT /v2/agendas/{agendaUID}/locations/ext/{key}/{value}
 #### node.js[​](#nodejs-2 "Direct link to node.js")
 
 ```
-import axios from 'axios';
-import getImageURL from './getImageURL.js';
 import getAccessToken from './getAccessToken.js';
 import getAgendaUID from './getAgendaUID.js';
 import getInfoNantesID from './getInfoNantesID.js';
 
-const { data: { location: createdLocation } } = await axios({
-  method: 'put',
-  url: `https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/ext/infonantes/${getInfoNantesID()}`,
+const response = await fetch(`https://api.openagenda.com/v2/agendas/${getAgendaUID()}/locations/ext/infonantes/${getInfoNantesID()}`, {
+  method: 'PUT',
   headers: {
     'access-token': getAccessToken(),
     'content-type': 'application/json'
   },
-  data: {
+  body: JSON.stringify({
     name: 'Théâtre Beaulieu',
     address: '9 bis Bd François Blancho, 44200 Nantes',
     countryCode: 'FR',
     imageCredits: `Le nom de l'auteur`,
-  },
+  }),
 });
+
+const { location: createdLocation } = await response.json();
 ```

@@ -45,6 +45,10 @@
 - [Structure d'un lieu](https://developers.openagenda.com/lieux/structure.md): Détails sur les champs constitutifs d'un lieu
 - [Suppression d'un lieu](https://developers.openagenda.com/lieux/suppression.md): Supprimer définitivement un lieu d'un agenda
 
+## limites-et-erreurs
+
+- [Limites et codes d'erreur](https://developers.openagenda.com/limites-et-erreurs.md): Limites d'écriture et de lecture de l'API, taille des requêtes et codes d'erreur renvoyés
+
 ## membres
 
 - [Les membres d'un agenda](https://developers.openagenda.com/membres.md): Lister
