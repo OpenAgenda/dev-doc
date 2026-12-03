@@ -92,9 +92,9 @@ Tale menzione non deve né conferire un carattere ufficiale al riutilizzo, né s
 
 ```html
 <p class="event-credits">
-  Source : <a href="https://rncap.org/">RNCAP</a>
+  Fonte: <a href="https://rncap.org/">RNCAP</a>
   — <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0/">Licence Ouverte 2.0</a>
-  — mis à jour le 12/10/2026
+  — aggiornato il 12/10/2026
 </p>
 ```
 
